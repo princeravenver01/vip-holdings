@@ -15,8 +15,8 @@ function getTransporter(overridePort = null, overrideHost = null) {
       rejectUnauthorized: false,
     },
     auth: {
-      user: process.env.SMTP_USER || 'noreply@vipholdings.com',
-      pass: process.env.SMTP_PASS || 'VUVUKa2026!',
+      user: process.env.SMTP_USER || 'noreply@vipholdings.vip',
+      pass: process.env.SMTP_PASS || 'VIPHolding2026!',
     },
   });
 }
@@ -36,7 +36,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
     .map(
       (d) => `
       <td style="padding: 0 4px;">
-        <div style="width: 44px; height: 54px; line-height: 54px; text-align: center; border-radius: 10px; background: #070B12; border: 1px solid rgba(226, 193, 133, 0.45); color: #E2C185; font-family: 'Courier New', monospace; font-size: 26px; font-weight: 800; letter-spacing: 0;">
+        <div style="width: 44px; height: 54px; line-height: 54px; text-align: center; border-radius: 10px; background: #141414; border: 1px solid rgba(175, 254, 4, 0.45); color: #AFFE04; font-family: 'Courier New', monospace; font-size: 26px; font-weight: 800; letter-spacing: 0;">
           ${d}
         </div>
       </td>`
