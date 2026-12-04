@@ -377,33 +377,18 @@ export default function AdminOverviewView({ role = 'admin', adminUsername = 'adm
 </html>`;
 
     try {
-      const iframe = document.createElement('iframe');
-      iframe.style.position = 'fixed';
-      iframe.style.right = '0';
-      iframe.style.bottom = '0';
-      iframe.style.width = '1px';
-      iframe.style.height = '1px';
-      iframe.style.opacity = '0';
-      iframe.style.border = '0';
-      document.body.appendChild(iframe);
-      iframe.contentDocument.open();
-      iframe.contentDocument.write(html);
-      iframe.contentDocument.close();
-      setTimeout(() => {
-        try {
-          iframe.contentWindow?.focus();
-          iframe.contentWindow?.print();
-        } catch {
-          const blob = new Blob([html], { type: 'text/html' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `VIP-Holdings-Sales-Report-${new Date().toISOString().slice(0, 10)}.html`;
-          a.click();
-        }
-        setTimeout(() => iframe.remove(), 2500);
-      }, 300);
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `VIP-Holdings-Sales-Report-${new Date().toISOString().slice(0, 10)}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.print();
     } catch (err) {
-      showToast('Unable to open print dialog: ' + (err?.message || 'Unknown error'));
+      showToast('Unable to generate report: ' + (err?.message || 'Unknown error'));
     }
   };
 
