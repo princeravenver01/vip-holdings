@@ -119,7 +119,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
                 VIP Holdings • Quantitative Asset &amp; Yield Architecture
               </p>
               <p style="margin: 0; font-size: 11px; color: #475569;">
-                Automated security message from noreply@vipholdings.com — please do not reply.
+                Automated security message from noreply@vipholdings.vip — please do not reply.
               </p>
             </td>
           </tr>
@@ -132,7 +132,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
 }
 
 async function sendOtpEmail({ to, fullName, otpCode, purpose = 'Security Verification' }) {
-  const smtpUser = (process.env.SMTP_USER || 'noreply@vipholdings.com').trim();
+  const smtpUser = (process.env.SMTP_USER || 'noreply@vipholdings.vip').trim();
   const subject = `VIP Holdings — ${otpCode} is your ${purpose} code`;
   const mailOptions = {
     from: { name: 'VIP Holdings', address: smtpUser },
