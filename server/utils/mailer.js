@@ -67,7 +67,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
                 <tr>
                   <td>
                     <div style="font-size: 22px; font-weight: 800; letter-spacing: 0.04em; color: #F8FAFC;">
-                      VAULT<span style="color: #AFFE04;">X</span> <span style="font-size: 12px; font-weight: 700; color: #AFFE04; letter-spacing: 0.14em; vertical-align: middle;">PH</span>
+                      <img src="https://vipholdings.vip/logo_W.png" alt="VIP Holdings" style="height: 22px; width: auto; display: block;" />
                     </div>
                   </td>
                   <td align="right">
