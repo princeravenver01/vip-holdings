@@ -61,10 +61,10 @@ export default function GamingCatalog({ copy, onAvailabilityChange }) {
   }, [fetchCatalog]);
 
   const displayItems = items.length > 0 ? items : [
-    { id: 'neon-lotus', title: 'Neon Lotus Hold', studio: 'Aether Reelworks', category: 'Slots', thumbnailUrl: '/auth-slide-3.jpg' },
-    { id: 'manila-blackjack', title: 'Manila Bay Blackjack', studio: 'Pacific Table Co.', category: 'Table Games', thumbnailUrl: '/auth-slide-2.jpg' },
-    { id: 'obsidian-baccarat', title: 'Obsidian Baccarat', studio: 'Pacific Table Co.', category: 'Table Games', thumbnailUrl: '/auth-slide-3.jpg' },
-    { id: 'solaris-megaways', title: 'Solaris Megaways', studio: 'Aether Reelworks', category: 'Slots', thumbnailUrl: '/auth-slide-2.jpg' },
+    { id: 'neon-lotus', title: 'Neon Lotus Hold', studio: 'Aether Reelworks', category: 'Slots', thumbnail: '/auth-slide-3.jpg' },
+    { id: 'manila-blackjack', title: 'Manila Bay Blackjack', studio: 'Pacific Table Co.', category: 'Table Games', thumbnail: '/auth-slide-2.jpg' },
+    { id: 'obsidian-baccarat', title: 'Obsidian Baccarat', studio: 'Pacific Table Co.', category: 'Table Games', thumbnail: '/auth-slide-3.jpg' },
+    { id: 'solaris-megaways', title: 'Solaris Megaways', studio: 'Aether Reelworks', category: 'Slots', thumbnail: '/auth-slide-2.jpg' },
   ];
 
   return (
