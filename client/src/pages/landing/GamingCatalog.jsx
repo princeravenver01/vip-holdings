@@ -121,11 +121,11 @@ export default function GamingCatalog({ copy, onAvailabilityChange }) {
             {copy.retry}
           </button>
         </div>
-      ) : loading && items.length === 0 ? (
+      ) : loading && displayItems.length === 0 ? (
         <div className="vx-gaming-state" aria-live="polite">
           <p>{copy.loading}</p>
         </div>
-      ) : items.length === 0 ? (
+      ) : displayItems.length === 0 ? (
         <div className="vx-gaming-state" aria-live="polite">
           <p>{copy.empty}</p>
         </div>
