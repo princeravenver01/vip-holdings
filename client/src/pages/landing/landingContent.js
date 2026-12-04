@@ -1,0 +1,216 @@
+const LANDING_COPY = {
+  en: {
+    brandName: 'VIP Holdings',
+    fullCompanyName: 'Virtual Innovative Projects',
+    nav: {
+      skip: 'Skip to main content',
+      home: 'VIP Holdings home',
+      primaryNavigation: 'Primary navigation',
+      mobileNavigation: 'Mobile navigation',
+      footerNavigation: 'Footer navigation',
+      language: 'Language',
+      menuLabel: 'VIP Holdings menu',
+      openMenu: 'Open navigation',
+      closeMenu: 'Close navigation',
+      overview: 'Overview',
+      ventures: 'Ventures',
+      about: 'About',
+      signIn: 'Sign in',
+      register: 'Register',
+    },
+    hero: {
+      titleLine1: 'A new era of',
+      titleLine2: 'multi-ventures.',
+      body: 'Virtual Innovative Projects builds intelligent experiences across digital gaming and financial technology.',
+      primary: 'Explore our ventures',
+      secondary: 'Our vision',
+    },
+    ventures: {
+      eyebrow: 'Ventures',
+      cards: [
+        {
+          id: 'gaming',
+          title: 'AI Gaming',
+          body: 'Casino game directory',
+        },
+        {
+          id: 'forex',
+          title: 'AI Forex Trading',
+          body: 'Intelligent tools for exploring the forex market.',
+        },
+      ],
+    },
+    about: {
+      title: 'Innovation across ventures',
+      columns: [
+        {
+          id: 'portfolio',
+          title: 'Our portfolio',
+          body: 'Our ventures span casino gaming and foreign exchange technology.',
+        },
+        {
+          id: 'approach',
+          title: 'Our approach',
+          body: 'Artificial intelligence connects our work across both fields.',
+        },
+        {
+          id: 'vision',
+          title: 'Our vision',
+          body: 'We bring distinct technology ventures together under one group.',
+        },
+      ],
+    },
+    gamingCatalog: {
+      title: 'AI Gaming',
+      description: 'Casino game directory',
+      searchLabel: 'Search games',
+      searchPlaceholder: 'Search by title or studio',
+      studioLabel: 'Studio',
+      allStudios: 'All studios',
+      categoryLabel: 'Category',
+      allCategories: 'All categories',
+      loadMore: 'Load more',
+      loading: 'Loading catalog…',
+      empty: 'No titles match the current search or filters.',
+      error: 'The game directory is temporarily unavailable.',
+      retry: 'Try again',
+    },
+    forexSection: {
+      title: 'AI Forex Trading',
+      description: 'Real-time gold and foreign exchange markets.',
+      tickerTitle: 'Live markets ticker',
+      chartTitle: 'Gold & Forex chart',
+      watchlistTitle: 'Live markets',
+      loading: 'Loading market data…',
+      unavailable: 'Market data is temporarily unavailable.',
+    },
+    recentActivity: {
+      title: 'Recent Activity',
+      timeframe: 'Live',
+      justNow: 'Just now',
+      items: [
+        { id: '1', type: 'in', title: 'Trading Yield', account: '*****536940', country: '🇵🇭 Philippines', amount: '+$500.00' },
+        { id: '2', type: 'in', title: 'Network Bonus', account: '*****848996', country: '🇮🇳 India', amount: '+$2,500.00' },
+        { id: '3', type: 'in', title: 'VIP Trader', account: '*****266037', country: '🇺🇸 USA', amount: '+$500.00' },
+        { id: '4', type: 'out', title: 'Withdrawal', account: '*****800238', country: '🇯🇵 Japan', amount: '-$185.00' },
+      ],
+    },
+    risk: {
+      title: 'Risk disclosure',
+      body: 'Market participation involves risk. Information shown on this site is for educational and informational purposes and does not constitute investment, legal, or financial advice.',
+    },
+    footer: {
+      statement: 'Virtual Innovative Projects — AI-powered casino gaming and foreign exchange technology.',
+      rights: 'All rights reserved.',
+    },
+  },
+  ko: {
+    brandName: 'VIP Holdings',
+    fullCompanyName: 'Virtual Innovative Projects',
+    nav: {
+      skip: '본문으로 건너뛰기',
+      home: 'VIP Holdings 홈',
+      primaryNavigation: '주요 탐색',
+      mobileNavigation: '모바일 탐색',
+      footerNavigation: '하단 탐색',
+      language: '언어',
+      menuLabel: 'VIP Holdings 메뉴',
+      openMenu: '탐색 열기',
+      closeMenu: '탐색 닫기',
+      overview: '개요',
+      ventures: '벤처',
+      about: '소개',
+      signIn: '로그인',
+      register: '회원가입',
+    },
+    hero: {
+      titleLine1: '새로운 시대의',
+      titleLine2: '멀티 벤처.',
+      body: 'Virtual Innovative Projects는 AI 기반 카지노 게이밍과 외환 트레이딩 기술을 하나로 연결합니다.',
+      primary: '벤처 살펴보기',
+      secondary: '비전 보기',
+    },
+    ventures: {
+      eyebrow: '벤처',
+      cards: [
+        {
+          id: 'gaming',
+          title: 'AI 게이밍',
+          body: '카지노 게임 디렉토리',
+        },
+        {
+          id: 'forex',
+          title: 'AI 외환 트레이딩',
+          body: '그룹의 AI 기반 외환 트레이딩 기술 개발을 확인하세요.',
+        },
+      ],
+    },
+    about: {
+      title: '벤처 전반의 혁신',
+      columns: [
+        {
+          id: 'portfolio',
+          title: '포트폴리오',
+          body: '카지노 게이밍과 외환 기술 전반에 걸친 벤처를 운영합니다.',
+        },
+        {
+          id: 'approach',
+          title: '접근 방식',
+          body: '인공지능이 두 분야의 기술과 연구를 유기적으로 연결합니다.',
+        },
+        {
+          id: 'vision',
+          title: '비전',
+          body: '독립적인 기술 벤처들을 하나의 그룹 아래 통합합니다.',
+        },
+      ],
+    },
+    gamingCatalog: {
+      title: 'AI 게이밍',
+      description: '카지노 게임 디렉토리',
+      searchLabel: '게임 검색',
+      searchPlaceholder: '게임명 또는 스튜디오 검색',
+      studioLabel: '스튜디오',
+      allStudios: '전체 스튜디오',
+      categoryLabel: '카테고리',
+      allCategories: '전체 카테고리',
+      loadMore: '더 보기',
+      loading: '카탈로그를 불러오는 중…',
+      empty: '검색 또는 필터 조건에 맞는 게임이 없습니다.',
+      error: '게임 디렉토리를 일시적으로 불러올 수 없습니다.',
+      retry: '다시 시도',
+    },
+    forexSection: {
+      title: 'AI 외환 트레이딩',
+      description: '실시간 금 및 외환 시장 데이터.',
+      tickerTitle: '실시간 시장 티커',
+      chartTitle: '금 및 외환 차트',
+      watchlistTitle: '실시간 시장',
+      loading: '시장 데이터를 불러오는 중…',
+      unavailable: '시장 데이터를 일시적으로 불러올 수 없습니다.',
+    },
+    recentActivity: {
+      title: '최근 활동',
+      timeframe: '실시간',
+      justNow: '방금 전',
+      items: [
+        { id: '1', type: 'in', title: '트레이딩 수익', account: '*****536940', country: '🇵🇭 필리핀', amount: '+$500.00' },
+        { id: '2', type: 'in', title: '네트워크 보너스', account: '*****848996', country: '🇮🇳 인도', amount: '+$2,500.00' },
+        { id: '3', type: 'in', title: 'VIP 트레이더', account: '*****266037', country: '🇺🇸 미국', amount: '+$500.00' },
+        { id: '4', type: 'out', title: '출금', account: '*****800238', country: '🇯🇵 일본', amount: '-$185.00' },
+      ],
+    },
+    risk: {
+      title: '위험 고지',
+      body: '시장 참여에는 위험이 따릅니다. 이 사이트의 정보는 교육 및 일반 정보 제공을 위한 것이며 투자, 법률 또는 재무 자문을 구성하지 않습니다.',
+    },
+    footer: {
+      statement: 'Virtual Innovative Projects — AI 기반 카지노 게이밍 및 외환 트레이딩 기술 그룹.',
+      rights: 'All rights reserved.',
+    },
+  },
+};
+
+export function getLandingCopy(lang) {
+  return LANDING_COPY[lang] || LANDING_COPY.en;
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440"><defs>
+<radialGradient id="skin" cx=".34" cy=".15" r=".91"><stop stop-color="#75806d"/><stop offset=".13" stop-color="#242e21"/><stop offset=".49" stop-color="#11190d"/><stop offset=".78" stop-color="#080b08"/><stop offset=".94" stop-color="#202b17"/><stop offset="1" stop-color="#566246"/></radialGradient>
+<radialGradient id="ground"><stop stop-color="#d7ff52" stop-opacity=".75"/><stop offset=".24" stop-color="#89be29" stop-opacity=".38"/><stop offset="1" stop-color="#182013" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#eff7dc"/><stop offset=".3" stop-color="#596c40"/><stop offset=".65" stop-color="#263318"/><stop offset="1" stop-color="#bdcf9c"/></linearGradient>
+<pattern id="dots" width="3.8" height="3.8" patternUnits="userSpaceOnUse"><circle cx="1.9" cy="1.9" r="1.1" fill="#b7df44"/></pattern>
+<clipPath id="edge"><circle cx="345" cy="210" r="182"/></clipPath>
+<filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+<path id="front" d="M62 300C65 352 196 313 363 252S631 144 628 124"/>
+</defs>
+<ellipse cx="343" cy="396" rx="277" ry="17" fill="url(#ground)"/>
+<ellipse cx="345" cy="212" rx="299" ry="62" transform="rotate(-19 345 212)" fill="none" stroke="#a8c84e" stroke-width="1.6"/>
+<circle cx="345" cy="210" r="182" fill="url(#skin)" stroke="url(#rim)" stroke-width="2"/>
+<g clip-path="url(#edge)" fill="url(#dots)">
+<path d="M145 68L193 60 213 76 243 65 268 40 303 59 335 43 354 61 380 54 404 69 430 71 444 87 471 83 492 102 475 111 456 110 444 125 421 117 412 140 395 154 384 168 374 163 377 150 364 162 361 177 344 184 337 198 318 206 308 199 296 211 306 229 310 245 299 240 289 221 276 209 267 196 254 196 247 213 238 228 231 213 224 191 210 183 197 186 169 156 148 155Z"/>
+<path d="M405 159l8 -12 6 -10 -2 16 -9 13 -9 3z M348 205l5 4 4 12 -4 9 -6 -8z M302 245l10 5 13 13 -4 5 -14 -9z M325 245l11 -9 10 5 -5 12 -12 3z M324 266l23 3 15 5 -6 3 -26 -5z M363 248l6 -10 4 11 7 -5 -4 11 -10 1z M386 255l12 -4 18 6 15 10 -13 -1 -13 -6 -16 2z M355 297l15 -13 19 1 12 -14 7 13 10 3 3 -13 9 16 9 25 -6 14 -15 13 -15 -4 -13 -10 -17 4 -20 2 -7 -14z M425 345l9 -2 -5 9z M466 331l7 -14 5 -1 -2 13 -9 9z"/>
+</g><path d="M194 125Q237 46 326 40" fill="none" stroke="#efffe0" opacity=".52" stroke-width="2"/>
+<g fill="none" stroke="#c9ff30"><use href="#front" stroke-width="6" opacity=".65" filter="url(#glow)"/><use href="#front" stroke-width="2.4"/></g><circle cx="486" cy="204" r="7" fill="#c7ff1b"/></svg>

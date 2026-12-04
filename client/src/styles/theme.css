@@ -1,0 +1,1077 @@
+:root {
+  /* VIP Holdings — Casual Black (#181818) & Neon Green (#AFFE04) Design System */
+  --vx-bg-obsidian: #111111;
+  --vx-bg-midnight: #181818;
+  --vx-surface: #181818;
+  --vx-surface-elevated: #1e1e1e;
+  --vx-surface-input: #202020;
+  --vx-surface-hover: #252525;
+
+  --vx-border-subtle: rgba(255, 255, 255, 0.07);
+  --vx-border-strong: rgba(255, 255, 255, 0.14);
+  --vx-border-gold: rgba(175, 254, 4, 0.38);
+
+  --vx-gold: #affe04;
+  --vx-gold-hover: #c2ff3b;
+  --vx-gold-deep: #86c900;
+  --vx-gold-glow: rgba(175, 254, 4, 0.16);
+
+  --vx-blue: #34d399;
+  --vx-blue-glow: rgba(52, 211, 153, 0.14);
+
+  --vx-text-primary: #f5f5f5;
+  --vx-text-secondary: #a3a3a3;
+  --vx-text-muted: #737373;
+  --vx-text-on-gold: #111111;
+
+  --vx-success: #affe04;
+  --vx-error: #f87171;
+  --vx-warning: #fbbf24;
+
+  --vx-radius-shell: 22px;
+  --vx-radius-panel: 18px;
+  --vx-radius-control: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--vx-bg-obsidian);
+  color: var(--vx-text-primary);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Modern Slim Obsidian Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 193, 133, 0.45);
+}
+
+
+/* Finotive Typography & Tabular Numerals */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.01em;
+}
+
+.fn-kpi-value,
+.fn-balance-amount,
+.fn-cashflow-amount,
+.fn-recent-amt,
+.fn-card-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+/* Finer, Thinner Typography (Weight 400-500) */
+.fn-title,
+.fn-kpi-value,
+.fn-balance-amount,
+.fn-cashflow-amount {
+  font-weight: 400 !important;
+}
+
+.fn-block-title,
+.fn-kpi-label,
+.fn-recent-title,
+.fn-recent-amt,
+.vx-nav-item {
+  font-weight: 400 !important;
+}
+
+.vx-nav-item.is-active,
+.vx-brand-text strong {
+  font-weight: 500 !important;
+}
+
+/* Light Mode Theme Overrides */
+:root[data-theme='light'] {
+  --vx-bg-obsidian: #f4f5f7;
+  --vx-bg-midnight: #ffffff;
+  --vx-surface: #ffffff;
+  --vx-surface-elevated: #f9fafb;
+  --vx-surface-input: #f1f3f5;
+  --vx-surface-hover: #e9ecef;
+
+  --vx-border-subtle: rgba(17, 17, 17, 0.08);
+  --vx-border-strong: rgba(17, 17, 17, 0.16);
+  --vx-border-gold: rgba(110, 168, 0, 0.45);
+
+  --vx-gold: #6ea800;
+  --vx-gold-hover: #5c8c00;
+  --vx-gold-deep: #4c7500;
+  --vx-gold-glow: rgba(110, 168, 0, 0.14);
+
+  --vx-text-primary: #111111;
+  --vx-text-secondary: #3f3f46;
+  --vx-text-muted: #71717a;
+  --vx-text-on-gold: #ffffff;
+}
+
+:root[data-theme='light'] .vx-dash-shell {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(175, 254, 4, 0.18) 0%, transparent 45%),
+    #f4f5f7 !important;
+  color: #111111;
+}
+
+:root[data-theme='light'] .vx-sidebar {
+  background: #ffffff !important;
+  border-right-color: rgba(17, 17, 17, 0.08) !important;
+}
+
+:root[data-theme='light'] .vx-brand-box,
+:root[data-theme='light'] .vx-topbar-search,
+:root[data-theme='light'] .vx-sidebar-search,
+:root[data-theme='light'] .vx-sidebar-search .vx-search-input,
+:root[data-theme='light'] .fn-card {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: rgba(17, 17, 17, 0.08) !important;
+  color: #111111;
+}
+
+:root[data-theme='light'] .vx-nav-item.is-active {
+  background: #f1f5f0 !important;
+  border-color: rgba(110, 168, 0, 0.25) !important;
+  color: #111111 !important;
+}
+
+:root[data-theme='light'] .vx-nav-item.is-active svg {
+  color: #6ea800 !important;
+}
+
+:root[data-theme='light'] .fn-vip-card {
+  background:
+    radial-gradient(circle at 65% 20%, rgba(175, 254, 4, 0.25) 0%, transparent 65%),
+    linear-gradient(145deg, #1f1f1f 0%, #121212 100%) !important;
+  color: #f5f5f5;
+}
+
+:root[data-theme='light'] .fn-balance-card {
+  background:
+    radial-gradient(circle at 88% 72%, rgba(175, 254, 4, 0.22) 0%, transparent 65%),
+    #ffffff !important;
+}
+
+:root[data-theme='light'] .fn-action-circle,
+:root[data-theme='light'] .fn-recent-icon,
+:root[data-theme='light'] .fn-currency-pill,
+:root[data-theme='light'] .fn-edit-pill,
+:root[data-theme='light'] .fn-plus-btn,
+:root[data-theme='light'] .fn-icon-dots,
+:root[data-theme='light'] .fn-bal-btn,
+:root[data-theme='light'] .fn-bal-more,
+:root[data-theme='light'] .fn-pill-btn--solid {
+  background: #f4f5f7 !important;
+  border-color: rgba(17, 17, 17, 0.08) !important;
+  color: #111111 !important;
+}
+
+/* Smooth Theme Transition */
+html,
+body,
+.vx-dash-shell,
+.vx-sidebar,
+.vx-topbar,
+.vx-brand-box,
+.vx-topbar-search,
+.vx-sidebar-search,
+.vx-nav-item,
+.fn-card,
+.fn-vip-card,
+.fn-balance-card,
+.fn-action-circle,
+.fn-recent-icon,
+.fn-bal-btn,
+.vx-theme-pill {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Global Finer/Thinner Typography Across All Pages */
+h1, h2, h3, h4 {
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+}
+
+.vx-main strong,
+.vx-main b {
+  font-weight: 500;
+}
+
+/* Proper vertical spacing for Transactions & shared .vx-ov-page views */
+.vx-ov-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vx-ov-page .vx-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Admin Operations Overview (.vx-ov-*) in Finotive Casual Black & Light Mode */
+.vx-ov-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(175, 254, 4, 0.14) 0%, transparent 50%),
+    #141414;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+:root[data-theme='light'] .vx-ov-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(175, 254, 4, 0.2) 0%, transparent 50%),
+    #ffffff;
+  border-color: rgba(17, 17, 17, 0.08);
+}
+
+.vx-ov-hero h1 {
+  margin: 6px 0 4px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--vx-text-primary);
+}
+
+.vx-ov-hero p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vx-text-muted);
+}
+
+.vx-ov-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1120px) {
+  .vx-ov-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .vx-ov-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vx-ov-kpi {
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:root[data-theme='light'] .vx-ov-kpi {
+  background: #ffffff;
+  border-color: rgba(17, 17, 17, 0.08);
+}
+
+.vx-ov-kpi-val {
+  font-size: 26px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  color: var(--vx-text-primary);
+}
+
+.vx-ov-kpi-sub {
+  font-size: 12px;
+  color: var(--vx-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vx-ov-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .vx-ov-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vx-ov-card {
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+:root[data-theme='light'] .vx-ov-card {
+  background: #ffffff;
+  border-color: rgba(17, 17, 17, 0.08);
+}
+
+/* Modernized Admin Operations Overview Cards (Ambient Green Glow & Neon Bars) */
+.vx-ov-kpi {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(175, 254, 4, 0.1) 0%, transparent 55%),
+    #181818 !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vx-ov-kpi:hover {
+  border-color: rgba(175, 254, 4, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .vx-ov-kpi {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(175, 254, 4, 0.14) 0%, transparent 55%),
+    #ffffff !important;
+}
+
+.vx-ov-card {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(175, 254, 4, 0.08) 0%, transparent 50%),
+    #181818 !important;
+}
+
+:root[data-theme='light'] .vx-ov-card {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(175, 254, 4, 0.12) 0%, transparent 50%),
+    #ffffff !important;
+}
+
+/* Admin Cashflow Donut & Glowing Neon Green Bars */
+.vx-admin-cf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--vx-text-secondary);
+}
+
+.vx-admin-cf-body {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  .vx-admin-cf-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+.vx-admin-donut-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  display: grid;
+  place-items: center;
+}
+
+.vx-admin-donut {
+  width: 136px;
+  height: 136px;
+}
+
+.vx-admin-donut-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.vx-admin-donut-center strong {
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--vx-text-primary);
+}
+
+.vx-admin-donut-center small {
+  font-size: 10.5px;
+  color: var(--vx-text-muted);
+}
+
+.vx-admin-cf-bars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vx-admin-bar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 110px;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .vx-admin-bar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.vx-admin-bar-row span {
+  color: var(--vx-text-secondary);
+}
+
+.vx-admin-bar-row strong {
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--vx-text-primary);
+}
+
+.vx-admin-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+:root[data-theme='light'] .vx-admin-bar-track {
+  background: rgba(17, 17, 17, 0.08);
+}
+
+.vx-admin-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #affe04);
+  box-shadow: 0 0 12px rgba(175, 254, 4, 0.35);
+}
+
+.vx-admin-bar-fill.is-lime {
+  background: linear-gradient(90deg, #65a30d, #affe04);
+}
+
+.vx-admin-bar-fill.is-mint {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+
+/* 100% Exact Admin Operations Overview (.ao-*) */
+.ao-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ao-card {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+:root[data-theme='light'] .ao-card {
+  background: #ffffff;
+  border-color: rgba(17, 17, 17, 0.08);
+}
+
+.ao-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ao-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #affe04;
+}
+
+:root[data-theme='light'] .ao-eyebrow {
+  color: #4c7500;
+}
+
+.ao-header h1 {
+  margin: 4px 0 2px;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--vx-text-primary);
+}
+
+.ao-header p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--vx-text-muted);
+}
+
+.ao-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ao-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #181818;
+  color: var(--vx-text-primary);
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+:root[data-theme='light'] .ao-btn {
+  background: #f4f5f7;
+  border-color: rgba(17, 17, 17, 0.1);
+  color: #111111;
+}
+
+.ao-btn--outline {
+  border-color: rgba(175, 254, 4, 0.4);
+  color: #affe04;
+}
+
+:root[data-theme='light'] .ao-btn--outline {
+  color: #4c7500;
+}
+
+.ao-btn--neon {
+  background: #affe04;
+  border-color: #affe04;
+  color: #111111;
+  font-weight: 600;
+}
+
+/* Row 1: 5-Column Treasury Strip */
+.ao-row-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ao-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ao-kpi--glow {
+  border-color: rgba(175, 254, 4, 0.45);
+  background:
+    radial-gradient(circle at 80% 80%, rgba(175, 254, 4, 0.18) 0%, transparent 65%),
+    #141414;
+}
+
+:root[data-theme='light'] .ao-kpi--glow {
+  background:
+    radial-gradient(circle at 80% 80%, rgba(175, 254, 4, 0.22) 0%, transparent 65%),
+    #ffffff;
+}
+
+.ao-kpi-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--vx-text-muted);
+}
+
+.ao-kpi-val {
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--vx-text-primary);
+}
+
+.ao-kpi-sub {
+  font-size: 11px;
+  color: var(--vx-text-muted);
+}
+
+.ao-donut-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ao-donut-mini {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ao-donut-mini svg {
+  width: 78px;
+  height: 78px;
+}
+
+.ao-donut-mini-txt {
+  position: absolute;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ao-donut-mini-txt strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--vx-text-primary);
+}
+
+.ao-donut-mini-txt small {
+  font-size: 9px;
+  color: var(--vx-text-muted);
+}
+
+.ao-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ao-donut-legend > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.ao-donut-legend strong {
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ao-donut-legend small {
+  font-size: 10px;
+  color: var(--vx-text-muted);
+}
+
+/* Row 2: 4-Column Compact Metrics */
+.ao-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ao-compact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ao-compact-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ao-compact-body strong {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--vx-text-primary);
+}
+
+.ao-compact-div {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ao-compact-body small {
+  font-size: 11px;
+  color: var(--vx-text-muted);
+  line-height: 1.3;
+}
+
+/* Row 3: Cashflow Chart + Treasury Rebalance */
+.ao-row-mid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.ao-mid-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ao-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: var(--vx-text-primary);
+}
+
+.ao-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--vx-text-muted);
+  text-align: right;
+}
+
+.ao-chart-svg {
+  width: 100%;
+  height: 175px;
+}
+
+.ao-rebalance-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ao-rebalance-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--vx-text-muted);
+}
+
+.ao-rebalance-form input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1c1c1c;
+  color: var(--vx-text-primary);
+  font-size: 12.5px;
+}
+
+:root[data-theme='light'] .ao-rebalance-form input {
+  background: #f4f5f7;
+  border-color: rgba(17, 17, 17, 0.1);
+  color: #111111;
+}
+
+/* Row 4: Top Earners & Top Leadership Ranks */
+.ao-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ao-lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ao-lb-row {
+  display: grid;
+  grid-template-columns: 26px 96px 1fr 82px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ao-lb-row--rank {
+  grid-template-columns: 26px 86px 112px 1fr 82px;
+}
+
+.ao-lb-num {
+  color: var(--vx-text-muted);
+  font-size: 11.5px;
+}
+
+.ao-lb-user {
+  color: var(--vx-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ao-rank-pill {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(175, 254, 4, 0.1);
+  border: 1px solid rgba(175, 254, 4, 0.25);
+  color: #affe04;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[data-theme='light'] .ao-rank-pill {
+  color: #4c7500;
+}
+
+.ao-lb-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.ao-lb-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #affe04);
+  box-shadow: 0 0 10px rgba(175, 254, 4, 0.35);
+}
+
+.ao-lb-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--vx-text-primary);
+}
+
+/* Row 5: Full-Width Referral Summary Strip */
+.ao-ref-strip {
+  display: grid;
+  grid-template-columns: 180px repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
+}
+
+.ao-ref-strip-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ao-ref-strip-item small {
+  font-size: 11px;
+  color: var(--vx-text-muted);
+}
+
+.ao-ref-strip-item strong {
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--vx-text-primary);
+}
+
+@media (max-width: 1200px) {
+  .ao-row-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ao-row-4,
+  .ao-row-mid,
+  .ao-row-2,
+  .ao-ref-strip {
+    grid-template-columns: 1fr;
+  }
+  .ao-ref-strip-item {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* Admin Package Manager & Edit Package Modal (.vx-ov-panel, inputs, tables) */
+.vx-ov-panel {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+
+:root[data-theme='light'] .vx-ov-panel {
+  background: #ffffff;
+  border-color: rgba(17, 17, 17, 0.08);
+  color: #111111;
+}
+
+.vx-ov-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.vx-ov-panel-head h2,
+.vx-ov-panel-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--vx-text-primary);
+}
+
+.vx-input,
+.vx-select,
+.vx-textarea {
+  background: #1c1c1c !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  color: var(--vx-text-primary) !important;
+}
+
+.vx-input:focus,
+.vx-select:focus,
+.vx-textarea:focus {
+  border-color: rgba(175, 254, 4, 0.5) !important;
+  outline: none;
+}
+
+:root[data-theme='light'] .vx-input,
+:root[data-theme='light'] .vx-select,
+:root[data-theme='light'] .vx-textarea {
+  background: #f4f5f7 !important;
+  border-color: rgba(17, 17, 17, 0.1) !important;
+  color: #111111 !important;
+}
+
+.vx-btn-primary {
+  background: #affe04 !important;
+  color: #111111 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+.vx-btn-primary:hover {
+  background: #c2ff3b !important;
+}
+
+.vx-btn-ghost {
+  background: #1c1c1c !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  color: var(--vx-text-secondary) !important;
+}
+
+:root[data-theme='light'] .vx-btn-ghost {
+  background: #f4f5f7 !important;
+  border-color: rgba(17, 17, 17, 0.1) !important;
+  color: #111111 !important;
+}
+
+/* Comprehensive Light Mode Overrides Across All Remaining Views */
+:root[data-theme='light'] .vx-topbar,
+:root[data-theme='light'] .vx-vault-card,
+:root[data-theme='light'] .vx-vault-table-wrap,
+:root[data-theme='light'] .vx-trade-chart-card,
+:root[data-theme='light'] .vx-trade-book-card,
+:root[data-theme='light'] .vx-trade-order-card,
+:root[data-theme='light'] .vx-trade-recent-card,
+:root[data-theme='light'] .vx-tree-hero,
+:root[data-theme='light'] .vx-ach-journey,
+:root[data-theme='light'] .vx-ach-vault,
+:root[data-theme='light'] .vx-ach-series-card,
+:root[data-theme='light'] .vx-ach-badge-card,
+:root[data-theme='light'] .vx-ach-step {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: rgba(17, 17, 17, 0.08) !important;
+  color: #111111 !important;
+}
+
+:root[data-theme='light'] .fn-vip-card,
+:root[data-theme='light'] .fn-vip-card * {
+  color: #f5f5f5 !important;
+}
+
+/* Universal Light Mode Card/Panel/Box Override */
+:root[data-theme='light'] .vx-main [class*="-card"],
+:root[data-theme='light'] .vx-main [class*="-panel"],
+:root[data-theme='light'] .vx-main [class*="-box"],
+:root[data-theme='light'] .vx-main [class*="-hero"],
+:root[data-theme='light'] .vx-main [class*="-slot"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: rgba(17, 17, 17, 0.08) !important;
+  color: #111111 !important;
+}
+
+:root[data-theme='light'] .fn-vip-card,
+:root[data-theme='light'] .fn-vip-card * {
+  background: transparent !important;
+  color: #f5f5f5 !important;
+}
+
+:root[data-theme='light'] .fn-vip-card {
+  background:
+    radial-gradient(circle at 65% 20%, rgba(175, 254, 4, 0.25) 0%, transparent 65%),
+    linear-gradient(145deg, #1f1f1f 0%, #121212 100%) !important;
+}
