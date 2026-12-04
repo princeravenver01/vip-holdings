@@ -50,14 +50,14 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VIP Holdings — ${safePurpose}</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #070B12; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F8FAFC;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #070B12; padding: 36px 16px;">
+<body style="margin: 0; padding: 0; background-color: #141414; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F8FAFC;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #141414; padding: 36px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 560px; background: #0C1320; border: 1px solid rgba(226, 193, 133, 0.28); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 560px; background: #0C1320; border: 1px solid rgba(175, 254, 4, 0.28); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);">
           <!-- Top Gold Accent Bar -->
           <tr>
-            <td style="height: 4px; background: linear-gradient(90deg, #B8914B 0%, #E2C185 50%, #B8914B 100%);"></td>
+            <td style="height: 4px; background: linear-gradient(90deg, #B8914B 0%, #AFFE04 50%, #B8914B 100%);"></td>
           </tr>
 
           <!-- Brand Header -->
@@ -67,11 +67,11 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
                 <tr>
                   <td>
                     <div style="font-size: 22px; font-weight: 800; letter-spacing: 0.04em; color: #F8FAFC;">
-                      VAULT<span style="color: #E2C185;">X</span> <span style="font-size: 12px; font-weight: 700; color: #E2C185; letter-spacing: 0.14em; vertical-align: middle;">PH</span>
+                      VAULT<span style="color: #AFFE04;">X</span> <span style="font-size: 12px; font-weight: 700; color: #AFFE04; letter-spacing: 0.14em; vertical-align: middle;">PH</span>
                     </div>
                   </td>
                   <td align="right">
-                    <span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(226, 193, 133, 0.12); border: 1px solid rgba(226, 193, 133, 0.3); color: #E2C185; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">
+                    <span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(175, 254, 4, 0.12); border: 1px solid rgba(175, 254, 4, 0.3); color: #AFFE04; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">
                       ${safePurpose}
                     </span>
                   </td>
@@ -90,18 +90,18 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
                 Your One-Time Verification Code
               </h1>
               <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: #CBD5E1;">
-                Use the 6-digit security code below to authorize your <strong style="color: #E2C185;">${safePurpose}</strong> request on VIP Holdings.
+                Use the 6-digit security code below to authorize your <strong style="color: #AFFE04;">${safePurpose}</strong> request on VIP Holdings.
               </p>
 
               <!-- OTP Box -->
-              <div style="padding: 22px 16px; border-radius: 16px; background: #101A2C; border: 1px solid rgba(226, 193, 133, 0.22); text-align: center; margin-bottom: 22px;">
+              <div style="padding: 22px 16px; border-radius: 16px; background: #101A2C; border: 1px solid rgba(175, 254, 4, 0.22); text-align: center; margin-bottom: 22px;">
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center">
                   <tr>
                     ${digitCells}
                   </tr>
                 </table>
                 <div style="margin-top: 14px; font-size: 12px; color: #94A3B8;">
-                  This code expires in <strong style="color: #E2C185;">15 minutes</strong>.
+                  This code expires in <strong style="color: #AFFE04;">15 minutes</strong>.
                 </div>
               </div>
 
