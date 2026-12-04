@@ -121,11 +121,11 @@ export default function GamingCatalog({ copy, onAvailabilityChange }) {
             {copy.retry}
           </button>
         </div>
-      ) : loading && displayItems.length === 0 ? (
+      ) : loading && displaydisplayItems.length === 0 ? (
         <div className="vx-gaming-state" aria-live="polite">
           <p>{copy.loading}</p>
         </div>
-      ) : displayItems.length === 0 ? (
+      ) : displaydisplayItems.length === 0 ? (
         <div className="vx-gaming-state" aria-live="polite">
           <p>{copy.empty}</p>
         </div>
@@ -160,9 +160,9 @@ export default function GamingCatalog({ copy, onAvailabilityChange }) {
           <div className="vx-gaming-carousel" aria-label={copy.title}>
             <div className="vx-gaming-carousel-track">
               {[...items, ...items].map((game, idx) => (
-                <div className="vx-carousel-card" key={`${game.id}-${idx}`} aria-hidden={idx >= items.length}>
+                <div className="vx-carousel-card" key={`${game.id}-${idx}`} aria-hidden={idx >= displayItems.length}>
                   <div className="vx-carousel-thumb">
-                    <img src={game.thumbnail} alt={idx < items.length ? game.title : ''} loading="lazy" />
+                    <img src={game.thumbnail} alt={idx < displayItems.length ? game.title : ''} loading="lazy" />
                   </div>
                   <div className="vx-carousel-meta">
                     <span>{game.title}</span>
