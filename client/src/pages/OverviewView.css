@@ -702,3 +702,31 @@
   border-radius: 6px;
   object-fit: cover;
 }
+
+/* Mobile-Only Overview Reordering (max-width: 768px) */
+@media (max-width: 768px) {
+  .fn-subheader {
+    order: 0;
+  }
+  .fn-mid-grid {
+    display: contents;
+  }
+  .fn-balance-card {
+    order: 1;
+  }
+  .fn-card-activity-combo {
+    order: 2;
+  }
+  .fn-kpi-grid {
+    order: 3;
+  }
+  .fn-forex-marquee {
+    order: 4;
+  }
+  .fn-risk-groups {
+    order: 5;
+  }
+  .fn-bottom-grid {
+    order: 6;
+  }
+}
