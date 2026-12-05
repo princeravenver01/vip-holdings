@@ -34,6 +34,8 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
     gcashName: '',
     gotymeAccount: '',
     gotymeName: '',
+    mayaNumber: '',
+    mayaName: '',
   });
   const [referralStats, setReferralStats] = useState({
     withdrawableReferralUsd: 0,
@@ -171,6 +173,12 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
       return payoutAccounts.gotymeName
         ? `${payoutAccounts.gotymeAccount} (${payoutAccounts.gotymeName})`
         : payoutAccounts.gotymeAccount;
+    }
+    if (method === 'Maya') {
+      if (!payoutAccounts.mayaNumber) return '';
+      return payoutAccounts.mayaName
+        ? `${payoutAccounts.mayaNumber} (${payoutAccounts.mayaName})`
+        : payoutAccounts.mayaNumber;
     }
     return '';
   };
@@ -432,6 +440,7 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
                   <option value="USDT TRC20">USDT (TRC20)</option>
                   <option value="GCash">GCash</option>
                   <option value="GoTyme">GoTyme Bank</option>
+                  <option value="Maya">Maya</option>
                 </select>
 
                 <div style={{ fontSize: '0.71rem', color: 'var(--vx-gold)', fontWeight: 600 }}>
@@ -580,6 +589,7 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
                     <option value="USDT TRC20">USDT (TRC20)</option>
                     <option value="GCash">GCash</option>
                     <option value="GoTyme">GoTyme Bank</option>
+                    <option value="Maya">Maya</option>
                   </select>
 
                   <div style={{ fontSize: '0.71rem', color: 'var(--vx-gold)', fontWeight: 600 }}>

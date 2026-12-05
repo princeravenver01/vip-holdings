@@ -75,6 +75,8 @@ export default function SettingsSecurityView() {
     gcashName: '',
     gotymeAccount: '',
     gotymeName: '',
+    mayaNumber: '',
+    mayaName: '',
   });
   const [payoutOtpStep, setPayoutOtpStep] = useState(false);
   const [payoutOtp, setPayoutOtp] = useState('');
@@ -156,6 +158,8 @@ export default function SettingsSecurityView() {
             gcashName: acctRes.accounts.gcashName || '',
             gotymeAccount: acctRes.accounts.gotymeAccount || '',
             gotymeName: acctRes.accounts.gotymeName || '',
+            mayaNumber: acctRes.accounts.mayaNumber || '',
+            mayaName: acctRes.accounts.mayaName || '',
           });
         }
       })
@@ -371,8 +375,8 @@ export default function SettingsSecurityView() {
 
   const handleRequestPayoutOtp = async (e) => {
     e.preventDefault();
-    if (!payoutForm.usdtWallet.trim() && !payoutForm.gcashNumber.trim() && !payoutForm.gotymeAccount.trim()) {
-      showToast('Enter at least one receiving account (USDT TRC20, GCash, or GoTyme).');
+    if (!payoutForm.usdtWallet.trim() && !payoutForm.gcashNumber.trim() && !payoutForm.gotymeAccount.trim() && !payoutForm.mayaNumber.trim()) {
+      showToast('Enter at least one receiving account (USDT TRC20, GCash, GoTyme, or Maya).');
       return;
     }
     setPayoutSaving(true);
@@ -401,6 +405,8 @@ export default function SettingsSecurityView() {
           gcashName: payoutForm.gcashName.trim(),
           gotymeAccount: payoutForm.gotymeAccount.trim(),
           gotymeName: payoutForm.gotymeName.trim(),
+          mayaNumber: payoutForm.mayaNumber.trim(),
+          mayaName: payoutForm.mayaName.trim(),
           otp: payoutOtp.trim(),
         }),
       });
@@ -972,6 +978,53 @@ export default function SettingsSecurityView() {
                       placeholder="Juan Dela Cruz"
                       value={payoutForm.gotymeName}
                       onChange={(e) => setPayoutForm((p) => ({ ...p, gotymeName: e.target.value }))}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Channel 4: Maya */}
+              <div className={`vx-channel-card ${payoutForm.mayaNumber.trim() ? 'is-configured' : ''}`}>
+                <div className="vx-channel-top">
+                  <div className="vx-channel-brand">
+                    <span className="vx-channel-badge is-gcash" style={{ background: 'rgba(16, 185, 129, 0.16)', color: '#10b981' }}>MAYA</span>
+                    <div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>Maya</div>
+                      <div style={{ fontSize: '0.71rem', color: 'var(--vx-text-muted)' }}>
+                        Philippine E-Wallet
+                      </div>
+                    </div>
+                  </div>
+                  <span className={`vx-status-pill ${payoutForm.mayaNumber.trim() ? 'is-ready' : 'is-empty'}`}>
+                    {payoutForm.mayaNumber.trim() ? 'Configured ✓' : 'Not Set'}
+                  </span>
+                </div>
+
+                <div className="vx-grid-2" style={{ gap: 10 }}>
+                  <div className="vx-field" style={{ marginBottom: 0 }}>
+                    <label className="vx-label" htmlFor="mayaNumber">
+                      Maya Mobile Number
+                    </label>
+                    <input
+                      id="mayaNumber"
+                      type="text"
+                      className="vx-input no-icon"
+                      placeholder="09171234567"
+                      value={payoutForm.mayaNumber}
+                      onChange={(e) => setPayoutForm((p) => ({ ...p, mayaNumber: e.target.value }))}
+                    />
+                  </div>
+                  <div className="vx-field" style={{ marginBottom: 0 }}>
+                    <label className="vx-label" htmlFor="mayaName">
+                      Account Name
+                    </label>
+                    <input
+                      id="mayaName"
+                      type="text"
+                      className="vx-input no-icon"
+                      placeholder="Juan Dela Cruz"
+                      value={payoutForm.mayaName}
+                      onChange={(e) => setPayoutForm((p) => ({ ...p, mayaName: e.target.value }))}
                     />
                   </div>
                 </div>

@@ -784,7 +784,7 @@ router.get('/payout-accounts', async (req, res) => {
 
 router.put('/payout-accounts', async (req, res) => {
   try {
-    const { username, usdtWallet, gcashNumber, gcashName, gotymeAccount, gotymeName, otp } = req.body || {};
+    const { username, usdtWallet, gcashNumber, gcashName, gotymeAccount, gotymeName, mayaNumber, mayaName, otp } = req.body || {};
     if (!username) return res.status(400).json({ message: 'Username is required.' });
     if (!otp?.trim()) {
       return res.status(400).json({ message: 'Email OTP is required to configure or update receiving accounts.' });
@@ -795,6 +795,8 @@ router.put('/payout-accounts', async (req, res) => {
     const trimmedGcashName = String(gcashName || '').trim();
     const trimmedGotyme = String(gotymeAccount || '').trim();
     const trimmedGotymeName = String(gotymeName || '').trim();
+    const trimmedMaya = String(mayaNumber || '').trim();
+    const trimmedMayaName = String(mayaName || '').trim();
 
     if (trimmedUsdt && !/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(trimmedUsdt)) {
       return res.status(400).json({
@@ -804,6 +806,11 @@ router.put('/payout-accounts', async (req, res) => {
     if (trimmedGcash && !/^(09|\+639)\d{9}$/.test(trimmedGcash.replace(/\s|-/g, ''))) {
       return res.status(400).json({
         message: 'Please enter a valid PH GCash mobile number (e.g., 09171234567).',
+      });
+    }
+    if (trimmedMaya && !/^(09|\+639)\d{9}$/.test(trimmedMaya.replace(/\s|-/g, ''))) {
+      return res.status(400).json({
+        message: 'Please enter a valid PH Maya mobile number (e.g., 09171234567).',
       });
     }
 
@@ -820,6 +827,8 @@ router.put('/payout-accounts', async (req, res) => {
       gcashName: trimmedGcashName,
       gotymeAccount: trimmedGotyme.replace(/\s|-/g, ''),
       gotymeName: trimmedGotymeName,
+      mayaNumber: trimmedMaya.replace(/\s|-/g, ''),
+      mayaName: trimmedMayaName,
     });
     return res.json({
       message: 'Receiving accounts updated successfully.',

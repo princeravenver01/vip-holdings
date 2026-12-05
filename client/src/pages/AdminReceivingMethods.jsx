@@ -15,11 +15,12 @@ import {
 const CHANNELS = [
   { id: 'gotyme', label: 'GoTyme Bank', icon: Landmark, badge: 'MAX 5 ACCOUNTS' },
   { id: 'gcash', label: 'GCash', icon: Smartphone, badge: 'MAX 5 ACCOUNTS' },
+  { id: 'maya', label: 'Maya', icon: Smartphone, badge: 'MAX 5 ACCOUNTS' },
   { id: 'crypto', label: 'Crypto Wallet', icon: Wallet, badge: 'AUTO QR • MAX 5' },
 ];
 
 export default function AdminReceivingMethods() {
-  const [methods, setMethods] = useState({ gotyme: [], gcash: [], crypto: [] });
+  const [methods, setMethods] = useState({ gotyme: [], gcash: [], maya: [], crypto: [] });
   const [activeChannel, setActiveChannel] = useState('gotyme');
   const [toast, setToast] = useState('');
   const [error, setError] = useState('');
@@ -263,7 +264,7 @@ export default function AdminReceivingMethods() {
             Receiving <span>Methods</span>
           </h1>
           <p>
-            Configure up to 5 receiving accounts per accepted payment method (GoTyme, GCash, and
+            Configure up to 5 receiving accounts per accepted payment method (GoTyme, GCash, Maya, and
             Crypto). Crypto QR codes are auto-generated from the wallet address.
           </p>
         </div>

@@ -593,7 +593,7 @@ async function deleteApiKey(username, keyId) {
 
 async function getPayoutAccounts(username) {
   const user = await findByUsername(username);
-  if (!user) return { usdtWallet: '', gcashNumber: '', gcashName: '', gotymeAccount: '', gotymeName: '' };
+  if (!user) return { usdtWallet: '', gcashNumber: '', gcashName: '', gotymeAccount: '', gotymeName: '', mayaNumber: '', mayaName: '' };
   if (dbDriver === 'memory') {
     const p = parseJsonField(user.payout_accounts, {});
     return {
@@ -602,6 +602,8 @@ async function getPayoutAccounts(username) {
       gcashName: p.gcashName || '',
       gotymeAccount: p.gotymeAccount || '',
       gotymeName: p.gotymeName || '',
+      mayaNumber: p.mayaNumber || '',
+      mayaName: p.mayaName || '',
     };
   }
   const pool = getPool();
@@ -609,7 +611,7 @@ async function getPayoutAccounts(username) {
     'SELECT method, account_name, account_number FROM user_payout_accounts WHERE user_id = ?',
     [user.id]
   );
-  const out = { usdtWallet: '', gcashNumber: '', gcashName: '', gotymeAccount: '', gotymeName: '' };
+  const out = { usdtWallet: '', gcashNumber: '', gcashName: '', gotymeAccount: '', gotymeName: '', mayaNumber: '', mayaName: '' };
   for (const r of rows) {
     if (r.method === 'usdt_trc20') out.usdtWallet = r.account_number || '';
     if (r.method === 'gcash') {
@@ -620,11 +622,15 @@ async function getPayoutAccounts(username) {
       out.gotymeAccount = r.account_number || '';
       out.gotymeName = r.account_name || '';
     }
+    if (r.method === 'maya') {
+      out.mayaNumber = r.account_number || '';
+      out.mayaName = r.account_name || '';
+    }
   }
   return out;
 }
 
-async function updatePayoutAccounts(username, { usdtWallet, gcashNumber, gcashName, gotymeAccount, gotymeName }) {
+async function updatePayoutAccounts(username, { usdtWallet, gcashNumber, gcashName, gotymeAccount, gotymeName, mayaNumber, mayaName }) {
   const user = await findByUsername(username);
   if (!user) return null;
   const current = await getPayoutAccounts(username);
@@ -634,6 +640,8 @@ async function updatePayoutAccounts(username, { usdtWallet, gcashNumber, gcashNa
     gcashName: String(gcashName ?? current.gcashName ?? '').trim(),
     gotymeAccount: String(gotymeAccount ?? current.gotymeAccount ?? '').trim(),
     gotymeName: String(gotymeName ?? current.gotymeName ?? '').trim(),
+    mayaNumber: String(mayaNumber ?? current.mayaNumber ?? '').trim(),
+    mayaName: String(mayaName ?? current.mayaName ?? '').trim(),
     updatedAt: new Date().toISOString(),
   };
   if (dbDriver === 'memory') {
@@ -647,6 +655,7 @@ async function updatePayoutAccounts(username, { usdtWallet, gcashNumber, gcashNa
       { method: 'usdt_trc20', name: 'USDT TRC20', number: next.usdtWallet },
       { method: 'gcash', name: next.gcashName, number: next.gcashNumber },
       { method: 'gotyme', name: next.gotymeName, number: next.gotymeAccount },
+      { method: 'maya', name: next.mayaName, number: next.mayaNumber },
     ];
     for (const e of entries) {
       const accountId = `${user.id}-${e.method}`;
@@ -665,6 +674,8 @@ async function updatePayoutAccounts(username, { usdtWallet, gcashNumber, gcashNa
     gcashName: next.gcashName,
     gotymeAccount: next.gotymeAccount,
     gotymeName: next.gotymeName,
+    mayaNumber: next.mayaNumber,
+    mayaName: next.mayaName,
   };
 }
 

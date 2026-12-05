@@ -105,8 +105,8 @@ router.post('/purchase', async (req, res) => {
     if (!username || !packageSlug || !paymentMethod) {
       return res.status(400).json({ message: 'Missing required purchase fields.' });
     }
-    if (!['crypto', 'gcash', 'gotyme', 'crypto_trc20'].includes(paymentMethod)) {
-      return res.status(400).json({ message: 'Unsupported payment method. Use Crypto, GCash, or GoTyme.' });
+    if (!['crypto', 'gcash', 'gotyme', 'maya', 'crypto_trc20'].includes(paymentMethod)) {
+      return res.status(400).json({ message: 'Unsupported payment method. Use Crypto, GCash, GoTyme, or Maya.' });
     }
     if (!String(paymentReference || '').trim()) {
       return res.status(400).json({ message: 'Please enter the Transaction Hash / Reference Number.' });
@@ -131,7 +131,9 @@ router.post('/purchase', async (req, res) => {
         ? 'GCash'
         : paymentMethod === 'gotyme'
           ? 'GoTyme'
-          : 'Crypto';
+          : paymentMethod === 'maya'
+            ? 'Maya'
+            : 'Crypto';
 
     return res.status(201).json({
       message: `${label} deposit proof submitted. Awaiting Admin approval for Day 1 activation.`,

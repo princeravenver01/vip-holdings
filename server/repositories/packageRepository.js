@@ -59,6 +59,7 @@ function createInitialStore() {
     receivingMethods: {
       gotyme: [],
       gcash: [],
+      maya: [],
       crypto: [],
     },
   };
@@ -197,11 +198,11 @@ async function syncMemoryToRelational(pool, store) {
     await pool.execute(`DELETE FROM packages WHERE slug NOT IN (${placeholders})`, pkgSlugs);
   }
 
-  // 2b. receiving_methods (gotyme, gcash, crypto)
+  // 2b. receiving_methods (gotyme, gcash, maya, crypto)
   try {
     const rm = store.receivingMethods || {};
     const rmKeys = [];
-    for (const channel of ['gotyme', 'gcash', 'crypto']) {
+    for (const channel of ['gotyme', 'gcash', 'maya', 'crypto']) {
       const list = Array.isArray(rm[channel]) ? rm[channel] : [];
       for (let i = 0; i < list.length; i++) {
         const item = list[i] || {};
@@ -465,7 +466,7 @@ async function syncRelationalToMemory(pool) {
   try {
     const [rmRows] = await pool.execute('SELECT * FROM receiving_methods ORDER BY updated_at ASC');
     if (rmRows.length > 0) {
-      const grouped = { gotyme: [], gcash: [], crypto: [] };
+      const grouped = { gotyme: [], gcash: [], maya: [], crypto: [] };
       for (const r of rmRows) {
         const rawLabel = String(r.label || '');
         const sepIdx = rawLabel.indexOf('|');
@@ -2064,10 +2065,10 @@ function generateNextPackageId() {
 
 async function resolveConfiguredPayout(username, payoutMethod) {
   const method = String(payoutMethod || '').trim();
-  if (!['USDT TRC20', 'GCash', 'GoTyme'].includes(method)) {
+  if (!['USDT TRC20', 'GCash', 'GoTyme', 'Maya'].includes(method)) {
     return {
       ok: false,
-      message: 'Withdrawals are limited to USDT TRC20, GCash, or GoTyme.',
+      message: 'Withdrawals are limited to USDT TRC20, GCash, GoTyme, or Maya.',
     };
   }
   const accounts = await userRepo.getPayoutAccounts(username);
@@ -2090,6 +2091,18 @@ async function resolveConfiguredPayout(username, payoutMethod) {
     const formatted = accounts.gotymeName
       ? `${accounts.gotymeAccount} (${accounts.gotymeName})`
       : accounts.gotymeAccount;
+    return { ok: true, method, account: formatted };
+  }
+  if (method === 'Maya') {
+    if (!accounts.mayaNumber) {
+      return {
+        ok: false,
+        message: 'Please configure your Maya receiving account in Account Settings before withdrawing.',
+      };
+    }
+    const formatted = accounts.mayaName
+      ? `${accounts.mayaNumber} (${accounts.mayaName})`
+      : accounts.mayaNumber;
     return { ok: true, method, account: formatted };
   }
   if (!accounts.gcashNumber) {
@@ -2849,13 +2862,14 @@ async function getUserNotifications(username) {
     }
   }
 
-  if (payouts.usdtWallet || payouts.gcashNumber || payouts.gotymeAccount) {
+  if (payouts.usdtWallet || payouts.gcashNumber || payouts.gotymeAccount || payouts.mayaNumber) {
     activities.push({
       id: 'act-payout-cfg',
       text: `Receiving channels configured (${[
         payouts.usdtWallet ? 'USDT TRC20' : null,
         payouts.gcashNumber ? 'GCash' : null,
         payouts.gotymeAccount ? 'GoTyme' : null,
+        payouts.mayaNumber ? 'Maya' : null,
       ]
         .filter(Boolean)
         .join(' & ')}).`,
@@ -3888,11 +3902,12 @@ async function getEcosystemOverview() {
 async function getReceivingMethods() {
   await syncFromMySql();
   if (!devStore.receivingMethods) {
-    devStore.receivingMethods = { gotyme: [], gcash: [], crypto: [] };
+    devStore.receivingMethods = { gotyme: [], gcash: [], maya: [], crypto: [] };
   }
   return {
     gotyme: Array.isArray(devStore.receivingMethods.gotyme) ? devStore.receivingMethods.gotyme : [],
     gcash: Array.isArray(devStore.receivingMethods.gcash) ? devStore.receivingMethods.gcash : [],
+    maya: Array.isArray(devStore.receivingMethods.maya) ? devStore.receivingMethods.maya : [],
     crypto: Array.isArray(devStore.receivingMethods.crypto) ? devStore.receivingMethods.crypto : [],
   };
 }
@@ -3908,11 +3923,11 @@ async function addReceivingMethod({
 }) {
   await syncFromMySql();
   const ch = String(channel || '').toLowerCase();
-  if (!['gotyme', 'gcash', 'crypto'].includes(ch)) {
+  if (!['gotyme', 'gcash', 'maya', 'crypto'].includes(ch)) {
     return { ok: false, message: 'Invalid receiving method channel.' };
   }
   if (!devStore.receivingMethods) {
-    devStore.receivingMethods = { gotyme: [], gcash: [], crypto: [] };
+    devStore.receivingMethods = { gotyme: [], gcash: [], maya: [], crypto: [] };
   }
   if (!Array.isArray(devStore.receivingMethods[ch])) {
     devStore.receivingMethods[ch] = [];

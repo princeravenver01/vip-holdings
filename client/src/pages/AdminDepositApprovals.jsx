@@ -312,7 +312,9 @@ export default function AdminDepositApprovals() {
                         ? 'GCash'
                         : item.paymentMethod === 'gotyme'
                           ? 'GoTyme'
-                          : 'Crypto'}
+                          : item.paymentMethod === 'maya'
+                            ? 'Maya'
+                            : 'Crypto'}
                   </div>
                   <div
                     style={{

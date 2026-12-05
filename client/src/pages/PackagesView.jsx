@@ -973,6 +973,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                     : []),
                   { id: 'gcash', label: 'GCash' },
                   { id: 'gotyme', label: 'GoTyme' },
+                  { id: 'maya', label: 'Maya' },
                 ];
                 return (
                   <div
