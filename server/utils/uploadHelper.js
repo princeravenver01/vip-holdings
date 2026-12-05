@@ -25,6 +25,12 @@ function saveBase64Image(input, prefix = 'img') {
   const match = trimmed.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
   if (!match) return trimmed;
 
+  // In production (e.g. Hostinger Git deploy), persist the base64 data URL directly
+  // in MySQL LONGTEXT columns so redeploys never wipe uploaded logos, QR codes, or receipts.
+  if (process.env.NODE_ENV === 'production') {
+    return trimmed;
+  }
+
   ensureUploadsDir();
   const ext = match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase();
   const buffer = Buffer.from(match[2], 'base64');
