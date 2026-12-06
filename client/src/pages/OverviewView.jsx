@@ -330,7 +330,7 @@ export default function OverviewView({ onNavigateTab }) {
               {items.length === 0 ? (
                 <div className="fn-risk-empty">No projects added yet</div>
               ) : (
-                <div className="fn-risk-carousel">
+                <div className="fn-risk-carousel" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {items.map((p) => (
                     <a
                       key={p.id}
@@ -339,9 +339,54 @@ export default function OverviewView({ onNavigateTab }) {
                       rel="noreferrer"
                       className="fn-risk-item"
                       title={p.url}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 14,
+                        padding: '14px 16px',
+                        borderRadius: 14,
+                        background: 'linear-gradient(135deg, rgba(175, 254, 4, 0.08), rgba(52, 211, 153, 0.03))',
+                        border: '1px solid rgba(175, 254, 4, 0.22)',
+                        width: '100%',
+                        textDecoration: 'none',
+                      }}
                     >
-                      <img src={p.logoPath} alt={p.name || grp.label} />
-                      <span>{p.name || 'Open Project'}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                        <img
+                          src={p.logoPath}
+                          alt={p.name || grp.label}
+                          style={{
+                            width: 44,
+                            height: 44,
+                            borderRadius: 10,
+                            objectFit: 'cover',
+                            flexShrink: 0,
+                            border: '1px solid rgba(255,255,255,0.12)',
+                          }}
+                        />
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {p.name || 'Open Project'}
+                          </div>
+                          <div style={{ fontSize: '0.73rem', color: 'var(--vx-text-muted)', marginTop: 2 }}>
+                            {grp.label} Partner • Verified Opportunity
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        style={{
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          color: 'var(--vx-lime)',
+                          background: 'rgba(175, 254, 4, 0.12)',
+                          padding: '5px 10px',
+                          borderRadius: 999,
+                          flexShrink: 0,
+                        }}
+                      >
+                        Visit →
+                      </span>
                     </a>
                   ))}
                 </div>
