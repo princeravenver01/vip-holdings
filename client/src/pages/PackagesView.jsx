@@ -942,43 +942,81 @@ export default function PackagesView({ onNavigateWithdrawals }) {
               </div>
 
               {(() => {
-                const channels = [
+                const manualChannels = [
                   { id: 'crypto', label: 'Crypto' },
-                  ...(settings?.gcashInstantDepositEnabled
-                    ? [{ id: 'gcash_instant', label: 'GCash Instant', instant: true }]
-                    : []),
                   { id: 'gcash', label: 'GCash' },
                   { id: 'gotyme', label: 'GoTyme' },
                   { id: 'maya', label: 'Maya' },
                 ];
-                return (
+                const renderPillBar = (items) => (
                   <div
-                    className="vx-channel-tabs"
-                    style={{ gridTemplateColumns: `repeat(${channels.length}, 1fr)` }}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: `repeat(${items.length}, 1fr)`,
+                      gap: 4,
+                      padding: 4,
+                      borderRadius: 12,
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                    }}
                   >
-                    {channels.map((ch) => (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        className={`vx-channel-tab ${paymentMethod === ch.id ? 'is-active' : ''}`}
-                        onClick={() => {
-                          setPaymentMethod(ch.id);
-                          setSelectedAccountIdx(0);
-                          setModalError('');
-                          if (ch.id !== 'gcash_instant') setTtpayCheckout(null);
-                        }}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: 5,
-                          fontSize: '0.76rem',
-                        }}
-                      >
-                        {ch.instant && <Zap size={13} style={{ color: 'var(--vx-lime)', flexShrink: 0 }} />}
-                        {ch.label}
-                      </button>
-                    ))}
+                    {items.map((ch) => {
+                      const active = paymentMethod === ch.id;
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          onClick={() => {
+                            setPaymentMethod(ch.id);
+                            setSelectedAccountIdx(0);
+                            setModalError('');
+                            if (ch.id !== 'gcash_instant') setTtpayCheckout(null);
+                          }}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 6,
+                            padding: '8px 10px',
+                            borderRadius: 9,
+                            border: 'none',
+                            cursor: 'pointer',
+                            fontSize: '0.78rem',
+                            fontWeight: active ? 800 : 600,
+                            background: active ? '#AFFE04' : 'transparent',
+                            color: active ? '#090d08' : 'var(--vx-text-muted)',
+                            transition: 'all 0.15s ease',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {ch.instant && (
+                            <Zap
+                              size={13}
+                              style={{ color: active ? '#090d08' : '#AFFE04', flexShrink: 0 }}
+                            />
+                          )}
+                          {ch.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {settings?.gcashInstantDepositEnabled && (
+                      <div>
+                        <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5, color: 'var(--vx-lime)' }}>
+                          Instant Deposit (+2% Gateway Fee)
+                        </div>
+                        {renderPillBar([{ id: 'gcash_instant', label: 'GCash Instant', instant: true }])}
+                      </div>
+                    )}
+                    <div>
+                      <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5 }}>
+                        Manual Deposit (Admin Verified)
+                      </div>
+                      {renderPillBar(manualChannels)}
+                    </div>
                   </div>
                 );
               })()}
