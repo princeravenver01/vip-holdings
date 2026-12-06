@@ -554,7 +554,7 @@ export default function AdminReceivingMethods() {
                       type="button"
                       className="vx-icon-action"
                       style={{ color: '#f87171', borderColor: 'rgba(248,113,113,0.3)' }}
-                      onClick={() => handleDelete(item.channel, item.id)}
+                      onClick={() => handleDelete(item.channel || activeChannel, item.id)}
                       title="Delete"
                     >
                       <Trash2 size={14} />
