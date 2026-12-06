@@ -153,7 +153,7 @@ function buildCallbackUrl(req, endpointPath) {
 
 router.post('/ttpay/create', async (req, res) => {
   try {
-    const { username, packageSlug, customAmountUsd, rateLockId, paymentReference } = req.body || {};
+    const { username, packageSlug, paymentMethod, customAmountUsd, rateLockId, paymentReference } = req.body || {};
     if (!username || !packageSlug) {
       return res.status(400).json({ message: 'Missing required purchase fields.' });
     }
@@ -162,6 +162,7 @@ router.post('/ttpay/create', async (req, res) => {
     const result = await pkgRepo.createTtpayInstantPurchase({
       username,
       packageSlug,
+      paymentMethod,
       customAmountUsd,
       rateLockId,
       paymentReference,

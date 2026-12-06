@@ -1090,6 +1090,7 @@ async function approvePendingPackage(uid) {
 async function createTtpayInstantPurchase({
   username,
   packageSlug,
+  paymentMethod,
   customAmountUsd,
   rateLockId,
   paymentReference,
@@ -1157,11 +1158,19 @@ async function createTtpayInstantPurchase({
   const referenceId = crypto.randomUUID();
   const outTradeNo = `VXP-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 
+  const bankCode =
+    paymentMethod === 'maya_instant'
+      ? 'maya'
+      : paymentMethod === 'gotyme_instant'
+        ? 'gotyme'
+        : 'gcash';
+
   const gateway = new TtpayGateway();
   const gwResp = await gateway.createPayment({
     reference_id: referenceId,
     out_trade_no: outTradeNo,
     amount: amountCents,
+    bank_code: bankCode,
     notify_url: notifyUrl,
   });
 
