@@ -602,7 +602,7 @@ export default function AdminReceivingMethods() {
             </div>
             <button
               type="button"
-              onClick={() => handleToggleGatewayFlag('gcashInstantDepositEnabled')}
+              onClick={() => handleToggleInstantFeature('gcashInstantDepositEnabled', !sweepCfg.gcashInstantDepositEnabled)}
               className={sweepCfg.gcashInstantDepositEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
               style={{ minWidth: 96, height: 34, fontSize: '0.78rem' }}
             >
@@ -630,7 +630,7 @@ export default function AdminReceivingMethods() {
             </div>
             <button
               type="button"
-              onClick={() => handleToggleGatewayFlag('ttpayDirectPayoutEnabled')}
+              onClick={() => handleToggleInstantFeature('ttpayDirectPayoutEnabled', !sweepCfg.ttpayDirectPayoutEnabled)}
               className={sweepCfg.ttpayDirectPayoutEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
               style={{ minWidth: 96, height: 34, fontSize: '0.78rem' }}
             >
