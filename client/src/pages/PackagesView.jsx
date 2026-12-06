@@ -904,30 +904,6 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                     </div>
                   </div>
 
-              <div>
-                <div className="vx-label" style={{ marginBottom: 6, fontSize: '0.72rem' }}>
-                  One-Time Referral Bonus (Per Activation)
-                </div>
-                <div className="vx-ref-chips">
-                  <div className="vx-ref-chip">
-                    <small>Direct</small>
-                    <strong>10%</strong>
-                  </div>
-                  <div className="vx-ref-chip">
-                    <small>2nd Lvl</small>
-                    <strong>5%</strong>
-                  </div>
-                  <div className="vx-ref-chip">
-                    <small>3rd Lvl</small>
-                    <strong>3%</strong>
-                  </div>
-                  <div className="vx-ref-chip">
-                    <small>4th Lvl</small>
-                    <strong>1%</strong>
-                  </div>
-                </div>
-              </div>
-
               <div className="vx-modal-note">
                 {paymentMethod === 'crypto_trc20' ? (
                   <>
