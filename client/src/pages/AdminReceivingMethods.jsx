@@ -10,6 +10,7 @@ import {
   Trash2,
   Upload,
   Wallet,
+  Zap,
 } from 'lucide-react';
 
 const CHANNELS = [
@@ -566,7 +567,78 @@ export default function AdminReceivingMethods() {
         </section>
       </div>
 
-      {/* TTpay GCash Instant Auto-Sweep Treasury Configuration */}
+      {/* Payment Gateway Enable / Disable Controls */}
+      <section className="vx-glass-card" style={{ padding: 20, marginTop: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+          <Zap size={18} style={{ color: 'var(--vx-lime)' }} />
+          <div>
+            <h3 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800 }}>
+              Payment Gateway (Instant Deposit &amp; Real-Time Withdrawal)
+            </h3>
+            <p style={{ margin: '3px 0 0', fontSize: '0.76rem', color: 'var(--vx-text-muted)' }}>
+              Enable or disable the automated payment gateway anytime. Instant deposits include a +2% gateway fee; withdrawals still require Admin approval before real-time disbursement.
+            </p>
+          </div>
+        </div>
+
+        <div className="vx-grid-2" style={{ gap: 12 }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              padding: '12px 14px',
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.025)',
+              border: '1px solid var(--vx-border)',
+            }}
+          >
+            <div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Instant Deposit Gateway</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--vx-text-muted)' }}>
+                Show Instant payment tabs (+2% fee) in Member Packages
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleToggleGatewayFlag('gcashInstantDepositEnabled')}
+              className={sweepCfg.gcashInstantDepositEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
+              style={{ minWidth: 96, height: 34, fontSize: '0.78rem' }}
+            >
+              {sweepCfg.gcashInstantDepositEnabled ? 'Enabled' : 'Disabled'}
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              padding: '12px 14px',
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.025)',
+              border: '1px solid var(--vx-border)',
+            }}
+          >
+            <div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Instant Withdrawal Disbursement</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--vx-text-muted)' }}>
+                Auto-disburse in real time when Admin approves payout
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleToggleGatewayFlag('ttpayDirectPayoutEnabled')}
+              className={sweepCfg.ttpayDirectPayoutEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
+              style={{ minWidth: 96, height: 34, fontSize: '0.78rem' }}
+            >
+              {sweepCfg.ttpayDirectPayoutEnabled ? 'Enabled' : 'Disabled'}
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

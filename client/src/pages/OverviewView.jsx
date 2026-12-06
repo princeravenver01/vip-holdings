@@ -253,7 +253,10 @@ export default function OverviewView({ onNavigateTab }) {
               <span className="fn-trend-dot">
                 <ArrowUpRight size={12} />
               </span>
-              2.8%
+              {`${(activePackages.length > 0
+                ? activePackages.reduce((s, p) => s + Number(p.currentRate || 0), 0) / activePackages.length
+                : 0
+              ).toFixed(1)}%`}
             </span>
           </div>
         </div>
@@ -271,7 +274,7 @@ export default function OverviewView({ onNavigateTab }) {
               <span className="fn-trend-dot">
                 <ArrowUpRight size={12} />
               </span>
-              4.2%
+              {`${(totalCapitalUsd > 0 ? (totalEarnedUsd / totalCapitalUsd) * 100 : 0).toFixed(1)}%`}
             </span>
           </div>
         </div>
@@ -497,69 +500,96 @@ export default function OverviewView({ onNavigateTab }) {
           </div>
 
           <div className="fn-chart-wrap">
-            <svg viewBox="0 0 560 190" className="fn-chart-svg" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="fnAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#AFFE04" stopOpacity="0.22" />
-                  <stop offset="100%" stopColor="#AFFE04" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {/* Y-axis labels */}
-              <text x="8" y="32" className="fn-axis-text">50k</text>
-              <text x="8" y="68" className="fn-axis-text">40k</text>
-              <text x="8" y="104" className="fn-axis-text">30k</text>
-              <text x="8" y="140" className="fn-axis-text">20k</text>
-              <text x="8" y="172" className="fn-axis-text">10k</text>
+            {(() => {
+              const now = new Date();
+              const months = Array.from({ length: 9 }, (_, i) => {
+                const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
+                return d.toLocaleString('en-US', { month: 'short' });
+              });
+              const maxCap = Math.max(100, totalCapitalUsd * 1.4, totalEarnedUsd * 1.4);
+              const step = Math.ceil(maxCap / 4 / 10) * 10 || 25;
+              const topVal = step * 4;
+              const fmtAxis = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}k` : `$${v}`);
+              const toY = (val) => Math.max(24, Math.min(168, 168 - (val / topVal) * 140));
 
-              {/* Primary Neon Green Area + Line */}
-              <path
-                d="M44 128 L66 142 L88 118 L112 126 L136 105 L162 114 L188 86 L214 96 L242 54 L268 72 L294 60 L322 76 L350 92 L350 170 L44 170 Z"
-                fill="url(#fnAreaGrad)"
-              />
-              <path
-                d="M44 128 L66 142 L88 118 L112 126 L136 105 L162 114 L188 86 L214 96 L242 54 L268 72 L294 60 L322 76 L350 92"
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Projected muted line */}
-              <path
-                d="M350 92 L378 82 L404 98 L432 56 L460 72 L488 52 L516 64 L544 46"
-                fill="none"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-              {/* Secondary Neon Green Line */}
-              <path
-                d="M88 158 L112 164 L136 150 L162 156 L188 134 L214 142 L242 128 L268 136 L294 118 L322 124 L350 112"
-                fill="none"
-                stroke="#AFFE04"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Vertical dashed cursor */}
-              <line
-                x1="350"
-                y1="20"
-                x2="350"
-                y2="168"
-                stroke="#34d399"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
-              />
-              <circle cx="350" cy="112" r="4.5" fill="#AFFE04" />
+              const capPts = Array.from({ length: 6 }, (_, i) => {
+                const x = 44 + i * 61;
+                const ratio = totalCapitalUsd > 0 ? (i + 1) / 6 : 0;
+                return [x, Math.round(toY(totalCapitalUsd * ratio))];
+              });
+              const earnPts = Array.from({ length: 6 }, (_, i) => {
+                const x = 44 + i * 61;
+                const ratio = totalEarnedUsd > 0 ? Math.pow((i + 1) / 6, 1.3) : 0;
+                return [x, Math.round(toY(totalEarnedUsd * ratio))];
+              });
+              const projPts = Array.from({ length: 4 }, (_, i) => {
+                const x = 349 + i * 65;
+                const projVal = totalCapitalUsd * (1 + i * 0.08);
+                return [x, Math.round(toY(projVal))];
+              });
 
-              {/* X-axis months */}
-              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'].map((m, i) => (
-                <text key={m} x={52 + i * 58} y="186" className="fn-axis-text">
-                  {m}
-                </text>
-              ))}
-            </svg>
+              const capLine = capPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+              const capArea = `${capLine} L${capPts[5][0]} 170 L44 170 Z`;
+              const earnLine = earnPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+              const projLine = projPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+
+              return (
+                <svg viewBox="0 0 560 190" className="fn-chart-svg" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="fnAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#AFFE04" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#AFFE04" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  {[4, 3, 2, 1, 0].map((mult, idx) => (
+                    <text key={mult} x="8" y={32 + idx * 35} className="fn-axis-text">
+                      {fmtAxis(step * mult)}
+                    </text>
+                  ))}
+
+                  <path d={capArea} fill="url(#fnAreaGrad)" />
+                  <path
+                    d={capLine}
+                    fill="none"
+                    stroke="#34d399"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d={projLine}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.22)"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={earnLine}
+                    fill="none"
+                    stroke="#AFFE04"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="349"
+                    y1="20"
+                    x2="349"
+                    y2="168"
+                    stroke="#34d399"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                  />
+                  <circle cx="349" cy={earnPts[5][1]} r="4.5" fill="#AFFE04" />
+
+                  {months.map((m, i) => (
+                    <text key={`${m}-${i}`} x={52 + i * 58} y="186" className="fn-axis-text">
+                      {m}
+                    </text>
+                  ))}
+                </svg>
+              );
+            })()}
           </div>
         </div>
 

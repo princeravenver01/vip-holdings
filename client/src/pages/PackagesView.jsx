@@ -945,7 +945,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                 const channels = [
                   { id: 'crypto', label: 'Crypto' },
                   ...(settings?.gcashInstantDepositEnabled
-                    ? [{ id: 'gcash_instant', label: 'GCash Instant' }]
+                    ? [{ id: 'gcash_instant', label: 'GCash Instant', instant: true }]
                     : []),
                   { id: 'gcash', label: 'GCash' },
                   { id: 'gotyme', label: 'GoTyme' },
@@ -975,6 +975,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                           fontSize: '0.76rem',
                         }}
                       >
+                        {ch.instant && <Zap size={13} style={{ color: 'var(--vx-lime)', flexShrink: 0 }} />}
                         {ch.label}
                       </button>
                     ))}
