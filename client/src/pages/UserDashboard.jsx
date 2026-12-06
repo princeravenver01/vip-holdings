@@ -90,7 +90,7 @@ export default function UserDashboard() {
       ) : activeTab === 'transactions' ? (
         <TransactionsView />
       ) : activeTab === 'withdrawals' ? (
-        <VipWalletView username={user?.username} />
+        <VipWalletView />
       ) : activeTab === 'security' ? (
         <SettingsSecurityView />
       ) : (

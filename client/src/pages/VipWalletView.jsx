@@ -11,7 +11,14 @@ import {
   Wallet,
 } from 'lucide-react';
 
-export default function VipWalletView({ username }) {
+export default function VipWalletView() {
+  const username = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('vx_user') || 'null')?.username || '';
+    } catch {
+      return '';
+    }
+  })();
   const [wallet, setWallet] = useState({ walletId: '', balanceUsd: 0, transactions: [] });
   const [packages, setPackages] = useState([]);
   const [refAvailUsd, setRefAvailUsd] = useState(0);

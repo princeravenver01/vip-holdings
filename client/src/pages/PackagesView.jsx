@@ -1028,6 +1028,12 @@ export default function PackagesView({ onNavigateWithdrawals }) {
 
               {(() => {
                 const isInstantGcash = ['gcash_instant', 'maya_instant', 'gotyme_instant'].includes(paymentMethod);
+                const instantLabel =
+                  paymentMethod === 'maya_instant'
+                    ? 'Maya Instant'
+                    : paymentMethod === 'gotyme_instant'
+                      ? 'GoTyme Instant'
+                      : 'GCash Instant';
                 const activeList = receivingMethods[paymentMethod] || [];
                 const activeAcct = activeList[selectedAccountIdx] || activeList[0] || null;
                 const baseUsd = selectedPkg.allowCustomAmount
@@ -1279,7 +1285,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                             }}
                           >
                             <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--vx-gold)' }}>
-                              GCash Instant Checkout (Real-Time Approval)
+                              {instantLabel} Checkout (Real-Time Approval)
                             </div>
                             <div
                               style={{
@@ -1312,7 +1318,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                               <span style={{ color: 'var(--vx-text-muted)' }}>Deposit Gateway Fee (+1.1%):</span>
                               <strong style={{ color: 'var(--vx-gold)' }}>+₱{instantFeePhp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
                               <span style={{ borderTop: '1px solid var(--vx-border)', paddingTop: 6, fontWeight: 700 }}>
-                                Total Payable via GCash Instant:
+                                Total Payable via {instantLabel}:
                               </span>
                               <strong style={{ borderTop: '1px solid var(--vx-border)', paddingTop: 6, color: 'var(--vx-success)', fontSize: '0.88rem' }}>
                                 ₱{instantTotalPhp.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
