@@ -67,12 +67,12 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
       if (res.ok && data.lockId) {
         setRateLock({
           lockId: data.lockId,
-          ratePhp: Number(data.ratePhp),
+          ratePhp: Math.max(1, Number(data.ratePhp) - 1),
           source: data.source || 'Live USDT/PHP',
           expiresAtMs: new Date(data.expiresAt).getTime(),
           loading: false,
         });
-        setPhpRate(Number(data.ratePhp));
+        setPhpRate(Math.max(1, Number(data.ratePhp) - 1));
       } else {
         setRateLock((prev) => ({ ...(prev || {}), loading: false }));
       }
@@ -444,11 +444,11 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
                 </select>
 
                 <div style={{ fontSize: '0.71rem', color: 'var(--vx-gold)', fontWeight: 600 }}>
-                  Deductions: −5% Admin Fee − ₱50.00 Withdrawal Fee
+                  Deductions: −10% Admin Fee − ₱5.00 Withdrawal Fee
                   {refAvail > 0 && (() => {
                     const activeRate = Number(rateLock?.ratePhp || phpRate || 58);
                     const grossPhp = refAvail * activeRate;
-                    const netPhp = Math.max(0, grossPhp - grossPhp * 0.05 - 50);
+                    const netPhp = Math.max(0, grossPhp - grossPhp * 0.10 - 5);
                     const netUsd = Math.max(0, netPhp / activeRate);
                     return ` • Est. Net: ₱${netPhp.toFixed(2)} ($${netUsd.toFixed(2)})`;
                   })()}
@@ -593,11 +593,11 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
                   </select>
 
                   <div style={{ fontSize: '0.71rem', color: 'var(--vx-gold)', fontWeight: 600 }}>
-                    Deductions: −5% Admin Fee − ₱50.00 Withdrawal Fee
+                    Deductions: −10% Admin Fee − ₱5.00 Withdrawal Fee
                     {avail > 0 && (() => {
                       const activeRate = Number(rateLock?.ratePhp || phpRate || 58);
                       const grossPhp = avail * activeRate;
-                      const netPhp = Math.max(0, grossPhp - grossPhp * 0.05 - 50);
+                      const netPhp = Math.max(0, grossPhp - grossPhp * 0.10 - 5);
                       const netUsd = Math.max(0, netPhp / activeRate);
                       return ` • Est. Net: ₱${netPhp.toFixed(2)} ($${netUsd.toFixed(2)})`;
                     })()}
@@ -842,11 +842,11 @@ export default function WithdrawalsView({ onNavigatePackages, onNavigateSecurity
                       )}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--vx-gold)', fontSize: '0.74rem' }}>
-                      <span>Deductions (−5% Admin Fee − ₱50.00)</span>
+                      <span>Deductions (−10% Admin Fee − ₱5.00)</span>
                       <strong>
                         {(() => {
                           const grossPhp = otpModal.amountUsd * activeRatePhp;
-                          const totalFeePhp = grossPhp * 0.05 + 50;
+                          const totalFeePhp = grossPhp * 0.10 + 5;
                           const netPhp = Math.max(0, grossPhp - totalFeePhp);
                           const netUsd = Math.max(0, netPhp / activeRatePhp);
                           return `Est. Net ₱${netPhp.toFixed(2)} ($${netUsd.toFixed(2)})`;

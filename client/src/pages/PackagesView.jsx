@@ -168,7 +168,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
         if (!res.ok) {
           setRateLock({
             lockId: null,
-            ratePhp: Number(settings.phpRate || 58),
+            ratePhp: Number(settings.phpRate || 58) + 1,
             source: 'Platform Fallback',
             expiresAtMs: Date.now() + 5 * 60 * 1000,
             loading: false,
@@ -178,7 +178,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
         }
         setRateLock({
           lockId: data.lockId,
-          ratePhp: Number(data.ratePhp),
+          ratePhp: Number(data.ratePhp) + 1,
           source: data.source || 'Live USDT/PHP',
           live: Boolean(data.live),
           expiresAtMs: new Date(data.expiresAt).getTime(),
@@ -188,7 +188,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
       } catch {
         setRateLock({
           lockId: null,
-          ratePhp: Number(settings.phpRate || 58),
+          ratePhp: Number(settings.phpRate || 58) + 1,
           source: 'Platform Fallback',
           expiresAtMs: Date.now() + 5 * 60 * 1000,
           loading: false,
@@ -1006,14 +1006,18 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                     {settings?.gcashInstantDepositEnabled && (
                       <div>
                         <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5, color: 'var(--vx-lime)' }}>
-                          Instant Deposit (+2% Gateway Fee)
+                          Instant Deposit (+2% Admin Fee)
                         </div>
-                        {renderPillBar([{ id: 'gcash_instant', label: 'GCash Instant', instant: true }])}
+                        {renderPillBar([
+                          { id: 'gcash_instant', label: 'GCash Instant', instant: true },
+                          { id: 'maya_instant', label: 'Maya Instant', instant: true },
+                          { id: 'gotyme_instant', label: 'GoTyme Instant', instant: true },
+                        ])}
                       </div>
                     )}
                     <div>
                       <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5 }}>
-                        Manual Deposit (Admin Verified)
+                        Manual Deposit (+2% Admin Fee • Admin Verified)
                       </div>
                       {renderPillBar(manualChannels)}
                     </div>
@@ -1028,11 +1032,11 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                 const baseUsd = selectedPkg.allowCustomAmount
                   ? Math.max(0, Number(customAmount || 0))
                   : Number(selectedPkg.priceUsd || 0);
-                const totalUsd = baseUsd;
+                const totalUsd = Number((baseUsd * 1.02).toFixed(2));
                 const activeRatePhp = Number(rateLock?.ratePhp || settings.phpRate || 58);
                 const totalPhp = Number((totalUsd * activeRatePhp).toFixed(2));
-                const instantFeePhp = Number((totalPhp * 0.011).toFixed(2));
-                const instantTotalPhp = Number((totalPhp + instantFeePhp).toFixed(2));
+                const instantFeePhp = 0;
+                const instantTotalPhp = totalPhp;
                 const lockRemainingSec = rateLock?.expiresAtMs
                   ? Math.max(0, Math.ceil((rateLock.expiresAtMs - nowMs) / 1000))
                   : 0;
