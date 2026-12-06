@@ -331,109 +331,75 @@ export default function OverviewView({ onNavigateTab }) {
                 <div className="fn-risk-empty">No projects added yet</div>
               ) : (
                 <div
-                  className="fn-risk-carousel"
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                    gap: 14,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 12,
                   }}
                 >
                   {items.map((p) => {
                     const accent =
                       grp.key === 'low'
-                        ? { border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.10)', text: '#34d399' }
+                        ? { border: 'rgba(52, 211, 153, 0.28)', bg: 'rgba(52, 211, 153, 0.08)', text: '#34d399' }
                         : grp.key === 'high'
-                          ? { border: 'rgba(248, 113, 113, 0.3)', bg: 'rgba(248, 113, 113, 0.10)', text: '#f87171' }
-                          : { border: 'rgba(175, 254, 4, 0.28)', bg: 'rgba(175, 254, 4, 0.10)', text: '#AFFE04' };
+                          ? { border: 'rgba(248, 113, 113, 0.28)', bg: 'rgba(248, 113, 113, 0.08)', text: '#f87171' }
+                          : { border: 'rgba(175, 254, 4, 0.25)', bg: 'rgba(175, 254, 4, 0.07)', text: '#AFFE04' };
                     return (
                       <a
                         key={p.id}
                         href={p.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="fn-risk-item"
                         title={p.url}
                         style={{
                           display: 'flex',
-                          flexDirection: 'column',
+                          alignItems: 'center',
                           justifyContent: 'space-between',
-                          gap: 16,
-                          padding: '18px 20px',
-                          minHeight: 165,
-                          borderRadius: 18,
-                          background: `radial-gradient(circle at top right, ${accent.bg}, rgba(255,255,255,0.02) 65%)`,
+                          gap: 14,
+                          padding: '16px 18px',
+                          borderRadius: 16,
+                          background: `linear-gradient(135deg, ${accent.bg}, rgba(255,255,255,0.02))`,
                           border: `1px solid ${accent.border}`,
                           width: '100%',
                           textDecoration: 'none',
-                          boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
+                          textAlign: 'left',
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, flex: 1 }}>
                           <img
                             src={p.logoPath}
                             alt={p.name || grp.label}
                             style={{
-                              width: 56,
-                              height: 56,
-                              borderRadius: 14,
+                              width: 52,
+                              height: 52,
+                              borderRadius: 12,
                               objectFit: 'cover',
                               flexShrink: 0,
                               border: `1px solid ${accent.border}`,
-                              boxShadow: `0 6px 18px ${accent.bg}`,
                             }}
                           />
-                          <span
-                            style={{
-                              fontSize: '0.66rem',
-                              fontWeight: 800,
-                              letterSpacing: '0.07em',
-                              textTransform: 'uppercase',
-                              color: accent.text,
-                              background: accent.bg,
-                              border: `1px solid ${accent.border}`,
-                              padding: '4px 10px',
-                              borderRadius: 999,
-                            }}
-                          >
-                            {grp.label}
-                          </span>
-                        </div>
-
-                        <div>
-                          <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#fff', lineHeight: 1.25 }}>
-                            {p.name || 'Open Project'}
-                          </div>
-                          <div style={{ fontSize: '0.75rem', color: 'var(--vx-text-muted)', marginTop: 4 }}>
-                            Featured Partner • Verified Ecosystem
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#fff', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {p.name || 'Open Project'}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--vx-text-muted)', marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              Featured Partner • {String(p.url || '').replace(/^https?:\/\//, '').split('/')[0]}
+                            </div>
                           </div>
                         </div>
-
-                        <div
+                        <span
                           style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            paddingTop: 12,
-                            borderTop: '1px solid rgba(255,255,255,0.07)',
+                            fontSize: '0.76rem',
+                            fontWeight: 800,
+                            color: '#090d08',
+                            background: accent.text,
+                            padding: '7px 14px',
+                            borderRadius: 999,
+                            flexShrink: 0,
                           }}
                         >
-                          <span style={{ fontSize: '0.72rem', color: 'var(--vx-text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '58%' }}>
-                            {String(p.url || '').replace(/^https?:\/\//, '')}
-                          </span>
-                          <span
-                            style={{
-                              fontSize: '0.76rem',
-                              fontWeight: 800,
-                              color: '#090d08',
-                              background: accent.text,
-                              padding: '6px 12px',
-                              borderRadius: 999,
-                              flexShrink: 0,
-                            }}
-                          >
-                            Explore →
-                          </span>
-                        </div>
+                          Explore →
+                        </span>
                       </a>
                     );
                   })}
