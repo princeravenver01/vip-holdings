@@ -330,65 +330,113 @@ export default function OverviewView({ onNavigateTab }) {
               {items.length === 0 ? (
                 <div className="fn-risk-empty">No projects added yet</div>
               ) : (
-                <div className="fn-risk-carousel" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {items.map((p) => (
-                    <a
-                      key={p.id}
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="fn-risk-item"
-                      title={p.url}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 14,
-                        padding: '14px 16px',
-                        borderRadius: 14,
-                        background: 'linear-gradient(135deg, rgba(175, 254, 4, 0.08), rgba(52, 211, 153, 0.03))',
-                        border: '1px solid rgba(175, 254, 4, 0.22)',
-                        width: '100%',
-                        textDecoration: 'none',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-                        <img
-                          src={p.logoPath}
-                          alt={p.name || grp.label}
-                          style={{
-                            width: 44,
-                            height: 44,
-                            borderRadius: 10,
-                            objectFit: 'cover',
-                            flexShrink: 0,
-                            border: '1px solid rgba(255,255,255,0.12)',
-                          }}
-                        />
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {p.name || 'Open Project'}
-                          </div>
-                          <div style={{ fontSize: '0.73rem', color: 'var(--vx-text-muted)', marginTop: 2 }}>
-                            {grp.label} Partner • Verified Opportunity
-                          </div>
-                        </div>
-                      </div>
-                      <span
+                <div
+                  className="fn-risk-carousel"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: 14,
+                  }}
+                >
+                  {items.map((p) => {
+                    const accent =
+                      grp.key === 'low'
+                        ? { border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.10)', text: '#34d399' }
+                        : grp.key === 'high'
+                          ? { border: 'rgba(248, 113, 113, 0.3)', bg: 'rgba(248, 113, 113, 0.10)', text: '#f87171' }
+                          : { border: 'rgba(175, 254, 4, 0.28)', bg: 'rgba(175, 254, 4, 0.10)', text: '#AFFE04' };
+                    return (
+                      <a
+                        key={p.id}
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="fn-risk-item"
+                        title={p.url}
                         style={{
-                          fontSize: '0.74rem',
-                          fontWeight: 700,
-                          color: 'var(--vx-lime)',
-                          background: 'rgba(175, 254, 4, 0.12)',
-                          padding: '5px 10px',
-                          borderRadius: 999,
-                          flexShrink: 0,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          gap: 16,
+                          padding: '18px 20px',
+                          minHeight: 165,
+                          borderRadius: 18,
+                          background: `radial-gradient(circle at top right, ${accent.bg}, rgba(255,255,255,0.02) 65%)`,
+                          border: `1px solid ${accent.border}`,
+                          width: '100%',
+                          textDecoration: 'none',
+                          boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
                         }}
                       >
-                        Visit →
-                      </span>
-                    </a>
-                  ))}
+                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+                          <img
+                            src={p.logoPath}
+                            alt={p.name || grp.label}
+                            style={{
+                              width: 56,
+                              height: 56,
+                              borderRadius: 14,
+                              objectFit: 'cover',
+                              flexShrink: 0,
+                              border: `1px solid ${accent.border}`,
+                              boxShadow: `0 6px 18px ${accent.bg}`,
+                            }}
+                          />
+                          <span
+                            style={{
+                              fontSize: '0.66rem',
+                              fontWeight: 800,
+                              letterSpacing: '0.07em',
+                              textTransform: 'uppercase',
+                              color: accent.text,
+                              background: accent.bg,
+                              border: `1px solid ${accent.border}`,
+                              padding: '4px 10px',
+                              borderRadius: 999,
+                            }}
+                          >
+                            {grp.label}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#fff', lineHeight: 1.25 }}>
+                            {p.name || 'Open Project'}
+                          </div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--vx-text-muted)', marginTop: 4 }}>
+                            Featured Partner • Verified Ecosystem
+                          </div>
+                        </div>
+
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            paddingTop: 12,
+                            borderTop: '1px solid rgba(255,255,255,0.07)',
+                          }}
+                        >
+                          <span style={{ fontSize: '0.72rem', color: 'var(--vx-text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '58%' }}>
+                            {String(p.url || '').replace(/^https?:\/\//, '')}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '0.76rem',
+                              fontWeight: 800,
+                              color: '#090d08',
+                              background: accent.text,
+                              padding: '6px 12px',
+                              borderRadius: 999,
+                              flexShrink: 0,
+                            }}
+                          >
+                            Explore →
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </div>
