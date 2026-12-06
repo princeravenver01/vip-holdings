@@ -323,6 +323,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
           body: JSON.stringify({
             username,
             packageSlug: selectedPkg.slug,
+            paymentMethod,
             customAmountUsd: selectedPkg.allowCustomAmount ? effectiveUsd : undefined,
             rateLockId: rateLock?.lockId || undefined,
             paymentReference: txid.trim() || undefined,
