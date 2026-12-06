@@ -332,77 +332,66 @@ export default function OverviewView({ onNavigateTab }) {
               ) : (
                 <div
                   style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 12,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: 14,
                   }}
                 >
-                  {items.map((p) => {
-                    const accent =
-                      grp.key === 'low'
-                        ? { border: 'rgba(52, 211, 153, 0.28)', bg: 'rgba(52, 211, 153, 0.08)', text: '#34d399' }
-                        : grp.key === 'high'
-                          ? { border: 'rgba(248, 113, 113, 0.28)', bg: 'rgba(248, 113, 113, 0.08)', text: '#f87171' }
-                          : { border: 'rgba(175, 254, 4, 0.25)', bg: 'rgba(175, 254, 4, 0.07)', text: '#AFFE04' };
-                    return (
-                      <a
-                        key={p.id}
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        title={p.url}
+                  {items.map((p) => (
+                    <a
+                      key={p.id}
+                      href={p.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={p.url}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        borderRadius: 16,
+                        overflow: 'hidden',
+                        background: '#111411',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                        textDecoration: 'none',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <img
+                        src={p.logoPath}
+                        alt={p.name || grp.label}
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 14,
-                          padding: '16px 18px',
-                          borderRadius: 16,
-                          background: `linear-gradient(135deg, ${accent.bg}, rgba(255,255,255,0.02))`,
-                          border: `1px solid ${accent.border}`,
                           width: '100%',
-                          textDecoration: 'none',
-                          textAlign: 'left',
+                          height: 150,
+                          objectFit: 'cover',
+                          display: 'block',
+                          background: '#0a0d0a',
                         }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, flex: 1 }}>
-                          <img
-                            src={p.logoPath}
-                            alt={p.name || grp.label}
-                            style={{
-                              width: 52,
-                              height: 52,
-                              borderRadius: 12,
-                              objectFit: 'cover',
-                              flexShrink: 0,
-                              border: `1px solid ${accent.border}`,
-                            }}
-                          />
-                          <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#fff', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                              {p.name || 'Open Project'}
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--vx-text-muted)', marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                              Featured Partner • {String(p.url || '').replace(/^https?:\/\//, '').split('/')[0]}
-                            </div>
-                          </div>
+                      />
+                      <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>
+                          {p.name || 'Open Project'}
                         </div>
-                        <span
-                          style={{
-                            fontSize: '0.76rem',
-                            fontWeight: 800,
-                            color: '#090d08',
-                            background: accent.text,
-                            padding: '7px 14px',
-                            borderRadius: 999,
-                            flexShrink: 0,
-                          }}
-                        >
-                          Explore →
-                        </span>
-                      </a>
-                    );
-                  })}
+                        <div style={{ fontSize: '0.82rem', color: 'var(--vx-text-muted)' }}>
+                          {String(p.url || '').replace(/^https?:\/\//, '').split('/')[0] || 'VIP Holdings Partner'}
+                        </div>
+                        <div style={{ marginTop: 6 }}>
+                          <span
+                            style={{
+                              display: 'inline-block',
+                              fontSize: '0.74rem',
+                              fontWeight: 600,
+                              color: '#AFFE04',
+                              border: '1px solid rgba(175, 254, 4, 0.45)',
+                              background: 'rgba(175, 254, 4, 0.06)',
+                              padding: '4px 12px',
+                              borderRadius: 999,
+                            }}
+                          >
+                            {grp.label}
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               )}
             </div>
