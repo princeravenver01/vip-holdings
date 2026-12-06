@@ -4437,6 +4437,169 @@ async function getAdminSalesReport({ preset = 'today', startDate = '', endDate =
   };
 }
 
+// ---------------------------------------------------------------------------
+// VIP WALLET (Internal Investor Wallet: Transfer In, P2P Send/Receive, Withdraw)
+// ---------------------------------------------------------------------------
+function ensureVipWallet(username) {
+  if (!devStore.vipWallets || typeof devStore.vipWallets !== 'object') {
+    devStore.vipWallets = {};
+  }
+  const key = String(username || '').toLowerCase();
+  if (!devStore.vipWallets[key]) {
+    devStore.vipWallets[key] = { balanceUsd: 0, transactions: [] };
+  }
+  return devStore.vipWallets[key];
+}
+
+async function getVipWallet(username) {
+  await syncFromMySql();
+  const key = String(username || '').toLowerCase();
+  const wallet = ensureVipWallet(key);
+  return {
+    walletId: `VIP-${key.toUpperCase()}`,
+    balanceUsd: Number(Number(wallet.balanceUsd || 0).toFixed(2)),
+    transactions: [...(wallet.transactions || [])].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    ),
+  };
+}
+
+async function transferToVipWallet(username, { source, packageId }) {
+  await syncFromMySql();
+  const key = String(username || '').toLowerCase();
+  const wallet = ensureVipWallet(key);
+
+  if (source === 'referral') {
+    const bonuses = (devStore.referralBonuses || []).filter(
+      (b) => String(b.beneficiaryUsername || '').toLowerCase() === key && !b.transferredToWallet
+    );
+    const avail = bonuses.reduce((s, b) => s + Number(b.bonusUsd || 0), 0);
+    if (avail <= 0) {
+      return { ok: false, message: 'No available referral bonus to transfer.' };
+    }
+    for (const b of bonuses) b.transferredToWallet = true;
+    wallet.balanceUsd = Number((Number(wallet.balanceUsd || 0) + avail).toFixed(2));
+    wallet.transactions.unshift({
+      id: `vw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      type: 'transfer_in',
+      amountUsd: Number(avail.toFixed(2)),
+      note: 'Referral Network Bonus → VIP Wallet',
+      createdAt: new Date().toISOString(),
+    });
+    await saveDevStore(devStore);
+    return { ok: true, amountUsd: Number(avail.toFixed(2)), wallet: await getVipWallet(key) };
+  }
+
+  const pkg = (devStore.userPackages || []).find(
+    (p) => p.id === packageId && String(p.username || '').toLowerCase() === key && p.status === 'active'
+  );
+  if (!pkg) {
+    return { ok: false, message: 'Active package not found.' };
+  }
+  const avail = Number(pkg.availableProfitUsd || 0);
+  if (avail <= 0) {
+    return { ok: false, message: 'No available profit to transfer from this package.' };
+  }
+  pkg.availableProfitUsd = 0;
+  pkg.withdrawnUsd = Number((Number(pkg.withdrawnUsd || 0) + avail).toFixed(2));
+  wallet.balanceUsd = Number((Number(wallet.balanceUsd || 0) + avail).toFixed(2));
+  wallet.transactions.unshift({
+    id: `vw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    type: 'transfer_in',
+    amountUsd: Number(avail.toFixed(2)),
+    note: `${pkg.packageName || 'Package'} Profit → VIP Wallet`,
+    createdAt: new Date().toISOString(),
+  });
+  await saveDevStore(devStore);
+  return { ok: true, amountUsd: Number(avail.toFixed(2)), wallet: await getVipWallet(key) };
+}
+
+async function sendVipWallet(fromUsername, { toRecipient, amountUsd }) {
+  await syncFromMySql();
+  const fromKey = String(fromUsername || '').toLowerCase();
+  const rawTo = String(toRecipient || '').trim();
+  const toKey = rawTo.toUpperCase().startsWith('VIP-') ? rawTo.slice(4).toLowerCase() : rawTo.toLowerCase();
+  const amt = Number(Number(amountUsd || 0).toFixed(2));
+
+  if (!toKey) return { ok: false, message: 'Recipient username or VIP Wallet ID is required.' };
+  if (toKey === fromKey) return { ok: false, message: 'You cannot send funds to your own VIP Wallet.' };
+  if (!Number.isFinite(amt) || amt <= 0) return { ok: false, message: 'Enter a valid amount greater than $0.00.' };
+
+  const targetUser = await userRepo.findByUsername(toKey);
+  if (!targetUser) return { ok: false, message: `Recipient "${rawTo}" not found.` };
+
+  const sender = ensureVipWallet(fromKey);
+  if (Number(sender.balanceUsd || 0) < amt) {
+    return { ok: false, message: 'Insufficient VIP Wallet balance.' };
+  }
+
+  const receiver = ensureVipWallet(toKey);
+  sender.balanceUsd = Number((Number(sender.balanceUsd || 0) - amt).toFixed(2));
+  receiver.balanceUsd = Number((Number(receiver.balanceUsd || 0) + amt).toFixed(2));
+  const now = new Date().toISOString();
+  const txId = `vw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+  sender.transactions.unshift({
+    id: `${txId}-s`,
+    type: 'send',
+    amountUsd: amt,
+    note: `Sent to VIP-${toKey.toUpperCase()}`,
+    createdAt: now,
+  });
+  receiver.transactions.unshift({
+    id: `${txId}-r`,
+    type: 'receive',
+    amountUsd: amt,
+    note: `Received from VIP-${fromKey.toUpperCase()}`,
+    createdAt: now,
+  });
+
+  await saveDevStore(devStore);
+  return { ok: true, wallet: await getVipWallet(fromKey) };
+}
+
+async function withdrawFromVipWallet(username, { amountUsd, payoutMethod }) {
+  await syncFromMySql();
+  const key = String(username || '').toLowerCase();
+  const amt = Number(Number(amountUsd || 0).toFixed(2));
+  if (!Number.isFinite(amt) || amt <= 0) {
+    return { ok: false, message: 'Enter a valid withdrawal amount.' };
+  }
+  const wallet = ensureVipWallet(key);
+  if (Number(wallet.balanceUsd || 0) < amt) {
+    return { ok: false, message: 'Insufficient VIP Wallet balance.' };
+  }
+  const payout = await resolveConfiguredPayout(key, payoutMethod);
+  if (!payout.ok) return payout;
+
+  wallet.balanceUsd = Number((Number(wallet.balanceUsd || 0) - amt).toFixed(2));
+  const now = new Date().toISOString();
+  const wd = {
+    id: `wd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    username: key,
+    type: 'vip_wallet',
+    packageName: 'VIP Wallet',
+    amountUsd: amt,
+    payoutMethod: payout.method,
+    destination: payout.account,
+    status: 'pending',
+    createdAt: now,
+  };
+  if (!Array.isArray(devStore.withdrawals)) devStore.withdrawals = [];
+  devStore.withdrawals.unshift(wd);
+
+  wallet.transactions.unshift({
+    id: `vw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    type: 'withdraw',
+    amountUsd: amt,
+    note: `Withdrawal via ${payout.method} (Pending Admin Approval)`,
+    createdAt: now,
+  });
+
+  await saveDevStore(devStore);
+  return { ok: true, withdrawal: wd, wallet: await getVipWallet(key) };
+}
+
 module.exports = {
   getCatalogAndSettings,
   getAdminSalesReport,
@@ -4493,5 +4656,9 @@ module.exports = {
   updateCatalogPackage,
   deleteCatalogPackage,
   ensureMySqlStore,
+  getVipWallet,
+  transferToVipWallet,
+  sendVipWallet,
+  withdrawFromVipWallet,
 };
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import PackagesView from './PackagesView';
 import PortfolioVaultView from './PortfolioVaultView';
-import WithdrawalsView from './WithdrawalsView';
+import VipWalletView from './VipWalletView';
 import TradingHubView from './TradingHubView';
 import ReferralNetworkView from './ReferralNetworkView';
 import LeadershipView from './LeadershipView';
@@ -90,10 +90,7 @@ export default function UserDashboard() {
       ) : activeTab === 'transactions' ? (
         <TransactionsView />
       ) : activeTab === 'withdrawals' ? (
-        <WithdrawalsView
-          onNavigatePackages={() => handleTabChange('packages')}
-          onNavigateSecurity={() => handleTabChange('security')}
-        />
+        <VipWalletView username={user?.username} />
       ) : activeTab === 'security' ? (
         <SettingsSecurityView />
       ) : (

@@ -49,7 +49,7 @@ const DASHBOARD_NAV = [
 
 const SETTINGS_NAV = [
   { id: 'transactions', label: 'Transactions', icon: ArrowLeftRight, keywords: 'history deposits ledger' },
-  { id: 'withdrawals', label: 'Withdrawals', icon: Wallet, keywords: 'payout cashout usdt gcash gotyme' },
+  { id: 'withdrawals', label: 'VIP Wallet', icon: Wallet, keywords: 'vip wallet payout cashout usdt gcash gotyme maya send receive qr' },
   { id: 'support', label: 'Support Desk', icon: Headphones, keywords: 'help ticket contact concierge' },
 ];
 

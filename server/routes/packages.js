@@ -765,5 +765,62 @@ router.post('/admin/leadership/:id/reject', async (req, res) => {
   }
 });
 
+// ---------------------------------------------------------------------------
+// VIP WALLET
+// ---------------------------------------------------------------------------
+router.get('/vip-wallet/:username', async (req, res) => {
+  try {
+    const wallet = await pkgRepo.getVipWallet(req.params.username);
+    return res.json(wallet);
+  } catch (err) {
+    return res.status(500).json({ message: 'Unable to load VIP Wallet.' });
+  }
+});
+
+router.post('/vip-wallet/transfer-in', async (req, res) => {
+  try {
+    const { username, source, packageId } = req.body || {};
+    if (!username) return res.status(400).json({ message: 'Username is required.' });
+    const result = await pkgRepo.transferToVipWallet(username, { source, packageId });
+    if (!result.ok) return res.status(400).json({ message: result.message });
+    return res.json({
+      message: `Transferred $${result.amountUsd.toFixed(2)} to your VIP Wallet.`,
+      ...result,
+    });
+  } catch (err) {
+    return res.status(500).json({ message: 'Unable to transfer funds to VIP Wallet.' });
+  }
+});
+
+router.post('/vip-wallet/send', async (req, res) => {
+  try {
+    const { username, toRecipient, amountUsd } = req.body || {};
+    if (!username) return res.status(400).json({ message: 'Username is required.' });
+    const result = await pkgRepo.sendVipWallet(username, { toRecipient, amountUsd });
+    if (!result.ok) return res.status(400).json({ message: result.message });
+    return res.json({
+      message: `Sent $${Number(amountUsd).toFixed(2)} successfully.`,
+      ...result,
+    });
+  } catch (err) {
+    return res.status(500).json({ message: 'Unable to send VIP Wallet funds.' });
+  }
+});
+
+router.post('/vip-wallet/withdraw', async (req, res) => {
+  try {
+    const { username, amountUsd, payoutMethod } = req.body || {};
+    if (!username) return res.status(400).json({ message: 'Username is required.' });
+    const result = await pkgRepo.withdrawFromVipWallet(username, { amountUsd, payoutMethod });
+    if (!result.ok) return res.status(400).json({ message: result.message });
+    return res.json({
+      message: `Withdrawal of $${Number(amountUsd).toFixed(2)} submitted for Admin approval.`,
+      ...result,
+    });
+  } catch (err) {
+    return res.status(500).json({ message: 'Unable to submit VIP Wallet withdrawal.' });
+  }
+});
+
 module.exports = router;
 
