@@ -314,7 +314,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
       }
     }
 
-    if (paymentMethod === 'gcash_instant') {
+    if (['gcash_instant', 'maya_instant', 'gotyme_instant'].includes(paymentMethod)) {
       setSubmitting(true);
       try {
         const res = await fetch('/api/packages/ttpay/create', {
@@ -970,7 +970,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                             setPaymentMethod(ch.id);
                             setSelectedAccountIdx(0);
                             setModalError('');
-                            if (ch.id !== 'gcash_instant') setTtpayCheckout(null);
+                            if (!['gcash_instant', 'maya_instant', 'gotyme_instant'].includes(ch.id)) setTtpayCheckout(null);
                           }}
                           style={{
                             display: 'inline-flex',
@@ -1026,7 +1026,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
               })()}
 
               {(() => {
-                const isInstantGcash = paymentMethod === 'gcash_instant';
+                const isInstantGcash = ['gcash_instant', 'maya_instant', 'gotyme_instant'].includes(paymentMethod);
                 const activeList = receivingMethods[paymentMethod] || [];
                 const activeAcct = activeList[selectedAccountIdx] || activeList[0] || null;
                 const baseUsd = selectedPkg.allowCustomAmount
