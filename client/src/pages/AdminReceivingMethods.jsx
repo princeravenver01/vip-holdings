@@ -630,11 +630,11 @@ export default function AdminReceivingMethods() {
             </div>
             <button
               type="button"
-              onClick={() => handleToggleInstantFeature('ttpayDirectPayoutEnabled', !sweepCfg.ttpayDirectPayoutEnabled)}
-              className={sweepCfg.ttpayDirectPayoutEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
+              onClick={() => handleToggleInstantFeature('ttpayInstantWithdrawalEnabled', !sweepCfg.ttpayInstantWithdrawalEnabled)}
+              className={sweepCfg.ttpayInstantWithdrawalEnabled ? 'vx-btn-primary' : 'vx-btn-ghost'}
               style={{ minWidth: 96, height: 34, fontSize: '0.78rem' }}
             >
-              {sweepCfg.ttpayDirectPayoutEnabled ? 'Enabled' : 'Disabled'}
+              {sweepCfg.ttpayInstantWithdrawalEnabled ? 'Enabled' : 'Disabled'}
             </button>
           </div>
         </div>
